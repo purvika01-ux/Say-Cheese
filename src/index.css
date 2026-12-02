@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette taken from the Say Cheese logo */
+  --color-cream: #fef8e6; /* warm ivory — exact logo background */
+  --color-ivory: #fffcf3;
+  --color-vanilla: #f8ebd0; /* soft cream for alternate sections */
+  --color-beige: #e9d5b8;
+  --color-butter: #f3dda2;
+  --color-caramel: #d49a32; /* golden accents */
+  --color-honey: #9c6414; /* golden tone that is readable as text */
+  --color-cocoa: #482719; /* chocolate brown */
+  --color-cocoa-deep: #32190f;
+  --color-strawberry: #a83232; /* use sparingly */
+  --color-blush: #f2dccb;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+
+  --shadow-soft: 0 12px 32px -14px rgb(72 39 25 / 0.2);
+  --shadow-lift: 0 28px 60px -24px rgb(72 39 25 / 0.36);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-cocoa antialiased;
+  }
+
+  ::selection {
+    background: var(--color-butter);
+    color: var(--color-cocoa);
+  }
+
+  :focus-visible {
+    outline: 2px dashed var(--color-cocoa);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  /* soft paper grain for warmth */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.34 0 0 0 0 0.23 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .dotted-bg {
+    background-image: radial-gradient(rgb(87 59 50 / 0.12) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

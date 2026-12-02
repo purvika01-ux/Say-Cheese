@@ -1,0 +1,197 @@
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
+import { Check, ShoppingBag } from 'lucide-react'
+import Img from '../components/Img'
+import SectionHeading from '../components/SectionHeading'
+import Reveal from '../components/Reveal'
+import { ease } from '../components/motion'
+import { Heart, Sparkle } from '../components/Doodles'
+import { products } from '../data/products'
+import { useCart } from '../context/cart'
+import { formatPrice } from '../lib/order'
+
+const categories = ['All', ...new Set(products.map((p) => p.category))]
+
+function AddToCartButton({ product }) {
+  const { addItem } = useCart()
+  const [justAdded, setJustAdded] = useState(false)
+  const timer = useRef()
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const add = () => {
+    addItem(product.id)
+    setJustAdded(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setJustAdded(false), 1400)
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={add}
+      whileTap={{ scale: 0.93 }}
+      aria-label={`Add ${product.name} to cart`}
+      className={`relative inline-flex min-h-12 shrink-0 items-center gap-2 overflow-hidden rounded-full px-5 text-sm font-semibold transition-colors duration-300 ${
+        justAdded ? 'bg-caramel text-cocoa-deep' : 'bg-cocoa text-cream hover:bg-cocoa-deep'
+      }`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={justAdded ? 'added' : 'add'}
+          initial={{ y: 14, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -14, opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="flex items-center gap-2"
+        >
+          {justAdded ? (
+            <>
+              <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" /> Added
+            </>
+          ) : (
+            <>
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Add to Cart
+            </>
+          )}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
+  )
+}
+
+function ProductCard({ product, number }) {
+  const { qtyOf } = useCart()
+  const inCart = qtyOf(product.id)
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
+      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
+      transition={{ duration: 0.7, ease }}
+      className="group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-1 ring-cocoa/10 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]"
+    >
+      {/* image */}
+      <div className="relative overflow-hidden rounded-[1.6rem] bg-vanilla">
+        <Img
+          id={product.image}
+          alt={product.alt}
+          ratio={0.85}
+          widths={[400, 600, 800]}
+          sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
+          className="aspect-[20/17] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-cocoa-deep/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        />
+        {product.badge && (
+          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-cocoa px-3.5 py-1.5 text-[0.68rem] font-bold tracking-[0.14em] text-butter uppercase shadow-sm">
+            <Sparkle className="h-3 w-3 text-caramel" />
+            {product.badge}
+          </span>
+        )}
+        <AnimatePresence>
+          {inCart > 0 && (
+            <motion.span
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
+              className="absolute top-4 right-4 rounded-full bg-ivory/95 px-3 py-1.5 text-xs font-semibold shadow-sm backdrop-blur"
+            >
+              {inCart} in cart ♡
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* text */}
+      <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+        <div className="flex items-center gap-3 text-[0.7rem] font-semibold tracking-[0.2em] text-honey uppercase">
+          <span>No. {String(number).padStart(2, '0')}</span>
+          <span className="h-px flex-1 bg-caramel/40" aria-hidden="true" />
+          <span>{product.category}</span>
+        </div>
+        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-medium">{product.name}</h3>
+        {product.flavour && <p className="mt-1 font-script text-lg text-honey">{product.flavour}</p>}
+        <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cocoa/70">{product.description}</p>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
+          <p className="leading-none">
+            <span className="font-serif text-[1.7rem] font-semibold">{formatPrice(product.price)}</span>
+            <span className="mt-1 block text-xs text-cocoa/55">per slice</span>
+          </p>
+          <AddToCartButton product={product} />
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
+export default function Products() {
+  const [active, setActive] = useState('All')
+  const shown = active === 'All' ? products : products.filter((p) => p.category === active)
+
+  return (
+    <section id="cheesecakes" aria-labelledby="cheesecakes-title" className="relative py-16 sm:py-20">
+      <Sparkle className="absolute top-24 left-[8%] hidden h-8 w-8 text-caramel md:block" />
+      <Heart className="absolute top-40 right-[10%] hidden h-7 w-7 rotate-12 text-caramel md:block" />
+
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading
+          id="cheesecakes-title"
+          eyebrow="the collection"
+          title="A little slice of happiness."
+          subtitle="Meet your new favourite obsession."
+        />
+
+        {/* category filter */}
+        <Reveal delay={0.1} className="mt-10 flex justify-center">
+          <LayoutGroup id="filters">
+            <div
+              role="group"
+              aria-label="Filter cheesecakes by category"
+              className="flex flex-wrap justify-center gap-1 rounded-full bg-vanilla p-1.5 ring-1 ring-cocoa/10"
+            >
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={active === c}
+                  onClick={() => setActive(c)}
+                  className={`relative min-h-10 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5 ${
+                    active === c ? 'text-cream' : 'text-cocoa/75 hover:text-cocoa'
+                  }`}
+                >
+                  {active === c && (
+                    <motion.span
+                      layoutId="filter-pill"
+                      className="absolute inset-0 rounded-full bg-cocoa"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative">{c}</span>
+                </button>
+              ))}
+            </div>
+          </LayoutGroup>
+        </Reveal>
+
+        <motion.div layout className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <AnimatePresence mode="popLayout">
+            {shown.map((p) => (
+              <ProductCard key={p.id} product={p} number={products.indexOf(p) + 1} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        <Reveal className="mt-10 text-center">
+          <p className="font-script text-2xl text-cocoa/80">
+            Can’t decide? <span className="text-honey">Good things come in slices</span> — mix &amp; match as many as you
+            like ♡
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
