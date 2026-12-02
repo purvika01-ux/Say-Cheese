@@ -53,7 +53,7 @@ export const brandLogo = {
 export const offerBar = {
   show: true,
   text: 'Flat 20% off on your first order',
-  shortText: 'Flat 20% off your first order', // used on small phones
+  shortText: 'Flat 20% off on your first order', // used on small phones
   linkLabel: 'Order now',
   href: '#cheesecakes',
 }

@@ -99,7 +99,7 @@ export default function Footer() {
       <div className={`bg-cocoa text-cream ${count > 0 ? 'pb-24 lg:pb-0' : 'pb-[env(safe-area-inset-bottom)]'}`}>
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-6 text-center text-sm sm:flex-row sm:px-8 sm:text-left">
           <p className="text-cream/65">© {year} Say Cheese. All rights reserved.</p>
-          <p className="font-script text-xl text-butter">Made with love, sugar &amp; a whole lot of cheesecake ♡</p>
+          <p className="font-script text-xl text-butter">Made with love &amp; a whole lot of cheesecake ♡</p>
         </div>
       </div>
     </footer>

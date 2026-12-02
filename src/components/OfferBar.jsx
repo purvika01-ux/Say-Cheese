@@ -9,9 +9,9 @@ export default function OfferBar() {
   return (
     <a
       href={offerBar.href}
-      className="group flex h-9 items-center justify-center gap-2.5 bg-cocoa px-4 text-[0.8rem] text-cream sm:text-sm"
+      className="group flex h-9 items-center justify-center gap-2 bg-cocoa px-3 text-[0.78rem] text-cream sm:gap-2.5 sm:px-4 sm:text-sm"
     >
-      <Sparkle className="h-3 w-3 shrink-0 text-caramel" />
+      <Sparkle className="hidden h-3 w-3 shrink-0 text-caramel min-[380px]:block" />
       <span className="truncate">
         <span className="hidden sm:inline">{offerBar.text}</span>
         <span className="sm:hidden">{offerBar.shortText}</span>
