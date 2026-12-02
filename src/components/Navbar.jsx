@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { InstagramIcon, WhatsAppIcon } from './BrandIcons'
 import Logo from './Logo'
+import OfferBar from './OfferBar'
 import CartButton from './cart/CartButton'
 import Button from './Button'
 import { Heart, Sparkle } from './Doodles'
@@ -38,14 +39,19 @@ export default function Navbar() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease }}
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
+      className="fixed inset-x-0 top-0 z-50"
     >
+      {/* offer strip — stays pinned above the navbar while scrolling; folds away only while the mobile menu is open */}
+      <div className={`overflow-hidden transition-[max-height] duration-500 ${open ? 'max-h-0' : 'max-h-9'}`}>
+        <OfferBar />
+      </div>
+      <div className="px-3 pt-1.5 sm:px-5">
       <nav
         aria-label="Main"
         className={`relative z-50 mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-[2rem] px-3 transition-all duration-500 sm:px-5 ${
           scrolled || open
             ? 'bg-cream/95 py-1.5 backdrop-blur-sm shadow-[0_8px_30px_-12px_rgb(72_39_25/0.25)] ring-1 ring-cocoa/5'
-            : 'py-3'
+            : 'py-2'
         }`}
       >
         <Logo withTagline className="h-12 sm:h-14" />
@@ -93,6 +99,7 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      </div>
 
       <AnimatePresence>
         {open && (

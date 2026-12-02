@@ -5,6 +5,7 @@ import Button from '../components/Button'
 import { ease } from '../components/motion'
 import { DrawnUnderline, Float, Heart, Rays, Smiley, Sparkle, SpinBadge } from '../components/Doodles'
 import { useCart } from '../context/cart'
+import { offerBar } from '../data/site'
 
 const lead = ['Life', 'is', 'better', 'with', 'a', 'little']
 
@@ -31,7 +32,9 @@ export default function Hero() {
       id="home"
       ref={ref}
       aria-labelledby="hero-title"
-      className="grain relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-20"
+      className={`grain relative isolate overflow-hidden pb-16 lg:pb-20 ${
+        offerBar.show ? 'pt-[8.5rem] sm:pt-[9.5rem] lg:pt-[10.5rem]' : 'pt-28 sm:pt-32 lg:pt-36'
+      }`}
     >
       {/* soft background shapes */}
       <motion.div style={{ y: blobY }} aria-hidden="true" className="absolute inset-0 -z-10">

@@ -46,6 +46,18 @@ export const brandLogo = {
   transparent: true,
 }
 
+/**
+ * Thin offer bar at the very top of the page.
+ * Edit the text here, or set `show: false` to hide it.
+ */
+export const offerBar = {
+  show: true,
+  text: 'Flat 20% off on your first order',
+  shortText: 'Flat 20% off your first order', // used on small phones
+  linkLabel: 'Order now',
+  href: '#cheesecakes',
+}
+
 /** True once a real number has been entered above. */
 export const isWhatsappConfigured = /^\d{8,15}$/.test(WHATSAPP_BUSINESS_NUMBER)
 
