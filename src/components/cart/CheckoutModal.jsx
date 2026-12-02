@@ -34,7 +34,7 @@ const fields = [
     label: 'Special instructions',
     textarea: true,
     rows: 2,
-    placeholder: 'Birthday message, delivery time, less sugar… (optional)',
+    placeholder: 'Birthday message, delivery time… (optional)',
   },
 ]
 
