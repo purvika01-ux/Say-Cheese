@@ -14,14 +14,14 @@ export const site = {
   name: 'Say Cheese',
   tagline: 'ONE BITE. ONE SMILE.',
 
-  // Instagram (placeholder handle)
-  instagramHandle: 'saycheese.cakes',
+  // Instagram
+  instagramHandle: 'saycheese_agra',
   get instagramUrl() {
     return `https://www.instagram.com/${this.instagramHandle}/`
   },
 
   phone: '+91 98371 82378',
-  email: 'hello@saycheese.in',
+  email: 'hello@saycheesecakes.in',
   location: 'Sanjay Place, Agra',
   hours: 'Tue – Sun · 11am – 9pm',
   currency: '₹',
