@@ -20,8 +20,8 @@ export const products = [
     price: 379,
     badge: 'New',
     category: 'Indulgent',
-    image: '1673551494394-23b13e77e58b',
-    alt: 'A slice of rich chocolate cheesecake',
+    image: '1683654974368-23a8b4386b41',
+    alt: 'Slice of cheesecake topped with piped chocolate hazelnut cream',
   },
   {
     id: 'oreo',

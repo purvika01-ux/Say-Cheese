@@ -137,8 +137,8 @@ export default function Hero() {
           >
             <motion.div style={{ y: imgY }} className="absolute -inset-y-12 inset-x-0">
               <Img
-                id="1702923406588-1183a9ae4713"
-                alt="Whole creamy cheesecake crowned with fresh sliced strawberries"
+                id="1708175313856-8573b2bf8a3a"
+                alt="Slice of Lotus Biscoff cheesecake with caramel drizzle and a Biscoff biscuit"
                 ratio={1.45}
                 sizes="(min-width: 1024px) 440px, 80vw"
                 eager
@@ -155,8 +155,8 @@ export default function Hero() {
             className="absolute -bottom-8 -left-6 h-32 w-32 overflow-hidden rounded-full border-[5px] border-cream shadow-[var(--shadow-soft)] sm:-left-12 sm:h-40 sm:w-40"
           >
             <Img
-              id="1702920375133-72dc83f751a5"
-              alt="Slice of cheesecake topped with a strawberry"
+              id="1708175313814-679cb8e90d2e"
+              alt="Slice of cheesecake drizzled with chocolate"
               ratio={1}
               widths={[200, 320, 480]}
               sizes="160px"

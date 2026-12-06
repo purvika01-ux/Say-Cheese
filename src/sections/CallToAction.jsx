@@ -71,8 +71,8 @@ export default function CallToAction() {
               className="absolute inset-4 overflow-hidden rounded-full border-[6px] border-cream shadow-[var(--shadow-lift)]"
             >
               <Img
-                id="1562022791-9e287ba5708a"
-                alt="Strawberry cheesecake on a white cake stand"
+                id="1660099034167-dfc8d706594a"
+                alt="Whole Oreo cheesecake topped with cookie crumbs"
                 ratio={1}
                 widths={[320, 500, 800]}
                 sizes="(min-width: 640px) 384px, 288px"
