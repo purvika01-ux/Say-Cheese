@@ -24,7 +24,8 @@ export default function Hero() {
   const { count, openCart } = useCart()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, 90])
+  // whole pixels only, so the photo is never resampled (blurred) mid-pixel while scrolling
+  const imgY = useTransform(scrollYProgress, (v) => Math.round(v * 90))
   const blobY = useTransform(scrollYProgress, [0, 1], [0, -60])
 
   return (
@@ -136,12 +137,17 @@ export default function Hero() {
             className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[6px] border-cream shadow-[var(--shadow-lift)]"
           >
             <motion.div style={{ y: imgY }} className="absolute -inset-y-12 inset-x-0">
-              <Img
-                id="1708175313856-8573b2bf8a3a"
+              {/* Sharpened from the full-resolution original; files in /public/images */}
+              <img
+                src="/images/hero-biscoff-slice-900.webp"
+                srcSet="/images/hero-biscoff-slice-900.webp 900w, /images/hero-biscoff-slice-1300.webp 1300w"
+                sizes="(min-width: 1024px) 420px, 80vw"
                 alt="Slice of Lotus Biscoff cheesecake with caramel drizzle and a Biscoff biscuit"
-                ratio={1.45}
-                sizes="(min-width: 1024px) 440px, 80vw"
-                eager
+                width={900}
+                height={1305}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </motion.div>

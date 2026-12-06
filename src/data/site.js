@@ -34,8 +34,6 @@ export const site = {
  * (generated from the original so it blends into every cream section).
  * When you get an official transparent PNG/WebP export from your designer,
  * just drop it into /public/brand and update these paths.
- * The original cream-background versions are kept as *-800.webp / *-120.webp /
- * *-240.webp — to use them, point the paths back and set `transparent: false`.
  */
 export const brandLogo = {
   full: '/brand/say-cheese-logo-800-transparent.webp', // wordmark + tagline (1083 × 676)

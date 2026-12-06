@@ -52,8 +52,7 @@ Product photos are Unsplash photo ids, served in responsive sizes by `src/compon
 
 `public/brand/` holds the official logo:
 
-- `say-cheese-logo-800.webp`, `say-cheese-wordmark-120/240.webp`: the original artwork (cream background), cropped.
-- `*-transparent.webp`: the same artwork with the cream background removed, so it blends into every cream section. This is what the site uses.
+- `*-transparent.webp`: the logo artwork with the cream background removed, so it blends into every cream section.
 
 If your designer gives you an official transparent PNG/SVG, drop it in `public/brand/` and update the paths in `brandLogo` (`src/data/site.js`). The logo is always shown at its true aspect ratio (`object-contain`), never stretched.
 
