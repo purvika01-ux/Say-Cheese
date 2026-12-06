@@ -177,7 +177,7 @@ export default function Products() {
           </LayoutGroup>
         </Reveal>
 
-        <motion.div layout className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <motion.div layout className="mt-10 grid gap-7 sm:grid-cols-2 lg:gap-8 xl:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {shown.map((p) => (
               <ProductCard key={p.id} product={p} number={products.indexOf(p) + 1} />
