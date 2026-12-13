@@ -95,6 +95,7 @@ export default function CartDrawer() {
                       >
                         <Img
                           id={product.image}
+                          src={product.src}
                           alt=""
                           ratio={1}
                           widths={[160, 240]}

@@ -26,7 +26,7 @@ export default function CartToast() {
           >
             {toast.product ? (
               <span className="relative shrink-0">
-                <Img id={toast.product.image} alt="" ratio={1} widths={[120]} sizes="56px" className="h-14 w-14 rounded-xl object-cover" />
+                <Img id={toast.product.image} src={toast.product.src} alt="" ratio={1} widths={[120]} sizes="56px" className="h-14 w-14 rounded-xl object-cover" />
                 <span className="absolute -right-1.5 -bottom-1.5 grid h-6 w-6 place-items-center rounded-full bg-caramel text-cocoa-deep ring-2 ring-ivory">
                   <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
                 </span>

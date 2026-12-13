@@ -23,7 +23,7 @@ export const site = {
   phone: '+91 98371 82378',
   email: 'hello@saycheesecakes.in',
   location: 'Sanjay Place, Agra',
-  hours: 'Tue – Sun · 11am – 9pm',
+  hours: 'Open every day · 5pm – 12am',
   currency: '₹',
 }
 

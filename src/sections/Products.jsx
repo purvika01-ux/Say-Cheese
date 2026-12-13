@@ -12,6 +12,19 @@ import { formatPrice } from '../lib/order'
 
 const categories = ['All', ...new Set(products.map((p) => p.category))]
 
+// Cards sit on a 4-column (tablet) / 6-column (desktop) grid, two columns each,
+// so a short last row (e.g. 3 + 2) is centred instead of leaving a gap.
+function placementFor(i, n) {
+  const cls = []
+  const smCentre = n % 2 === 1 && i === n - 1
+  if (smCentre) cls.push('sm:col-start-2')
+  const r = n % 3
+  if (r === 2 && i === n - 2) cls.push('lg:col-start-2')
+  else if (r === 1 && i === n - 1) cls.push('lg:col-start-3')
+  else if (smCentre) cls.push('lg:col-start-auto')
+  return cls.join(' ')
+}
+
 function AddToCartButton({ product }) {
   const { addItem } = useCart()
   const [justAdded, setJustAdded] = useState(false)
@@ -59,9 +72,10 @@ function AddToCartButton({ product }) {
   )
 }
 
-function ProductCard({ product, number }) {
+function ProductCard({ product, number, placement = '' }) {
   const { qtyOf } = useCart()
   const inCart = qtyOf(product.id)
+  const special = product.special
   return (
     <motion.article
       layout
@@ -70,25 +84,27 @@ function ProductCard({ product, number }) {
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
       viewport={{ once: true, margin: '0px 0px -60px 0px' }}
       transition={{ duration: 0.7, ease }}
-      className="group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-1 ring-cocoa/10 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]"
+      className={`group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-1 ring-cocoa/10 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] ${placement}`}
     >
       {/* image */}
       <div className="relative overflow-hidden rounded-[1.6rem] bg-vanilla">
         <Img
           id={product.image}
+          src={product.src}
+          focusY={product.focusY}
           alt={product.alt}
           ratio={0.85}
-          widths={[400, 600, 800]}
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
-          className="aspect-[20/17] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 92vw"
+          className={`aspect-[20/17] w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110`}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-linear-to-t from-cocoa-deep/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
         {product.badge && (
-          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-cocoa px-3.5 py-1.5 text-[0.68rem] font-bold tracking-[0.14em] text-butter uppercase shadow-sm">
-            <Sparkle className="h-3 w-3 text-caramel" />
+          <span className={`absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.68rem] font-bold tracking-[0.14em] uppercase shadow-sm ${special ? 'bg-caramel text-cocoa-deep' : 'bg-cocoa text-butter'}`}>
+            <Sparkle className={`h-3 w-3 ${special ? 'text-cocoa-deep' : 'text-caramel'}`} />
             {product.badge}
           </span>
         )}
@@ -116,10 +132,22 @@ function ProductCard({ product, number }) {
         <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-medium">{product.name}</h3>
         {product.flavour && <p className="mt-1 font-script text-lg text-honey">{product.flavour}</p>}
         <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cocoa/70">{product.description}</p>
+        {product.tags && (
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {product.tags.map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-caramel/60 px-3 py-1 text-[0.68rem] font-bold tracking-[0.14em] text-honey uppercase"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
           <p className="leading-none">
             <span className="font-serif text-[1.7rem] font-semibold">{formatPrice(product.price)}</span>
-            <span className="mt-1 block text-xs text-cocoa/55">per slice</span>
+            <span className="mt-1 block text-xs text-cocoa/55">per 100 g tub</span>
           </p>
           <AddToCartButton product={product} />
         </div>
@@ -177,10 +205,15 @@ export default function Products() {
           </LayoutGroup>
         </Reveal>
 
-        <motion.div layout className="mt-10 grid gap-7 sm:grid-cols-2 lg:gap-8 xl:grid-cols-4">
+        <motion.div layout className="mt-10 grid auto-rows-fr gap-7 sm:grid-cols-4 lg:grid-cols-6 lg:gap-8">
           <AnimatePresence mode="popLayout">
-            {shown.map((p) => (
-              <ProductCard key={p.id} product={p} number={products.indexOf(p) + 1} />
+            {shown.map((p, i) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                number={products.indexOf(p) + 1}
+                placement={`sm:col-span-2 ${placementFor(i, shown.length)}`}
+              />
             ))}
           </AnimatePresence>
         </motion.div>
