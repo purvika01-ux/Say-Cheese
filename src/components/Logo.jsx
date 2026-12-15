@@ -5,7 +5,7 @@ import { brandLogo, site } from '../data/site'
  *
  * variant="wordmark" → "Say Cheese" lettering + slice, no tagline
  * variant="full"     → wordmark + "ONE BITE. ONE SMILE." tagline (footer, story)
- * variant="nav"      → the same full logo, from small files sized for the navbar
+ * variant="nav"      → the same full logo with a slightly larger tagline, sized for the navbar
  *
  * Size it with a height class (e.g. "h-12"); width follows the true aspect ratio.
  * With `brandLogo.transparent: false` (cream-background file) the logo should
@@ -20,7 +20,7 @@ export function BrandLogo({ variant = 'wordmark', className = 'h-12', eager = fa
       : isFull
         ? undefined
         : `${brandLogo.wordmark} 1x, ${brandLogo.wordmark2x} 2x`
-  const ratio = isFull ? brandLogo.fullRatio : brandLogo.wordmarkRatio
+  const ratio = variant === 'nav' ? brandLogo.fullSmallRatio : isFull ? brandLogo.fullRatio : brandLogo.wordmarkRatio
   const baseH = variant === 'nav' ? 80 : isFull ? 923 : 120
   return (
     <img
