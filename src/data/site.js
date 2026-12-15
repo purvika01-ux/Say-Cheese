@@ -40,6 +40,8 @@ export const brandLogo = {
   // Official logo (from print-labels/logo/say-cheese-logo-round-square.png), cream background cut away
   full: '/brand/say-cheese-logo-official-transparent.webp', // wordmark + tagline (1450 × 923)
   fullRatio: 1450 / 923,
+  fullSmall: '/brand/say-cheese-logo-official-80.webp', // same full logo, sized for the navbar (126 × 80)
+  fullSmall2x: '/brand/say-cheese-logo-official-160.webp',
   wordmark: '/brand/say-cheese-wordmark-official-120.webp', // no tagline (215 × 120)
   wordmark2x: '/brand/say-cheese-wordmark-official-240.webp',
   wordmarkRatio: 1450 / 809,

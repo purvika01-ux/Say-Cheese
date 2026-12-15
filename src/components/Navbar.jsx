@@ -54,7 +54,7 @@ export default function Navbar() {
             : 'py-2'
         }`}
       >
-        <Logo withTagline className="h-12 sm:h-14" />
+        <Logo variant="nav" className="h-14 sm:h-16" />
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => (

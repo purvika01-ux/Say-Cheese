@@ -3,22 +3,29 @@ import { brandLogo, site } from '../data/site'
 /**
  * The official Say Cheese logo image — never redrawn, never stretched.
  *
- * variant="wordmark" → "Say Cheese" lettering + slice (navbar)
- * variant="full"     → wordmark + "ONE BITE. ONE SMILE." tagline
+ * variant="wordmark" → "Say Cheese" lettering + slice, no tagline
+ * variant="full"     → wordmark + "ONE BITE. ONE SMILE." tagline (footer, story)
+ * variant="nav"      → the same full logo, from small files sized for the navbar
  *
  * Size it with a height class (e.g. "h-12"); width follows the true aspect ratio.
  * With `brandLogo.transparent: false` (cream-background file) the logo should
  * only be placed on bg-cream, which matches the logo's own background exactly.
  */
 export function BrandLogo({ variant = 'wordmark', className = 'h-12', eager = false }) {
-  const isFull = variant === 'full'
-  const src = isFull ? brandLogo.full : brandLogo.wordmark
+  const isFull = variant === 'full' || variant === 'nav'
+  const src = variant === 'nav' ? brandLogo.fullSmall : isFull ? brandLogo.full : brandLogo.wordmark
+  const srcSet =
+    variant === 'nav'
+      ? `${brandLogo.fullSmall} 1x, ${brandLogo.fullSmall2x} 2x`
+      : isFull
+        ? undefined
+        : `${brandLogo.wordmark} 1x, ${brandLogo.wordmark2x} 2x`
   const ratio = isFull ? brandLogo.fullRatio : brandLogo.wordmarkRatio
-  const baseH = isFull ? 923 : 120
+  const baseH = variant === 'nav' ? 80 : isFull ? 923 : 120
   return (
     <img
       src={src}
-      srcSet={isFull ? undefined : `${brandLogo.wordmark} 1x, ${brandLogo.wordmark2x} 2x`}
+      srcSet={srcSet}
       alt={isFull ? `${site.name} — ${site.tagline}` : site.name}
       width={Math.round(baseH * ratio)}
       height={baseH}
@@ -37,7 +44,7 @@ export function BrandLogo({ variant = 'wordmark', className = 'h-12', eager = fa
  * text in the logo's engraved style (the tagline inside the artwork is too
  * small to read at navbar size).
  */
-export default function Logo({ className = 'h-12 sm:h-14', withTagline = false }) {
+export default function Logo({ className = 'h-12 sm:h-14', withTagline = false, variant = 'wordmark' }) {
   return (
     <a
       href="#home"
@@ -46,7 +53,8 @@ export default function Logo({ className = 'h-12 sm:h-14', withTagline = false }
     >
       <BrandLogo
         eager
-        className={`${className} transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:-rotate-1`}
+        variant={variant}
+        className={`${className} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
       />
       {withTagline && (
         <span
