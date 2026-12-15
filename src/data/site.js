@@ -37,11 +37,12 @@ export const site = {
  * just drop it into /public/brand and update these paths.
  */
 export const brandLogo = {
-  full: '/brand/say-cheese-logo-800-transparent.webp', // wordmark + tagline (1083 × 676)
-  fullRatio: 1083 / 676,
-  wordmark: '/brand/say-cheese-wordmark-120-transparent.webp', // no tagline (1051 × 596)
-  wordmark2x: '/brand/say-cheese-wordmark-240-transparent.webp',
-  wordmarkRatio: 1051 / 596,
+  // Official logo (from print-labels/logo/say-cheese-logo-round-square.png), cream background cut away
+  full: '/brand/say-cheese-logo-official-transparent.webp', // wordmark + tagline (1450 × 923)
+  fullRatio: 1450 / 923,
+  wordmark: '/brand/say-cheese-wordmark-official-120.webp', // no tagline (215 × 120)
+  wordmark2x: '/brand/say-cheese-wordmark-official-240.webp',
+  wordmarkRatio: 1450 / 809,
   transparent: true,
 }
 

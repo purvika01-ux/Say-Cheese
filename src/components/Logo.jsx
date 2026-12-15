@@ -14,7 +14,7 @@ export function BrandLogo({ variant = 'wordmark', className = 'h-12', eager = fa
   const isFull = variant === 'full'
   const src = isFull ? brandLogo.full : brandLogo.wordmark
   const ratio = isFull ? brandLogo.fullRatio : brandLogo.wordmarkRatio
-  const baseH = isFull ? 499 : 120
+  const baseH = isFull ? 923 : 120
   return (
     <img
       src={src}
