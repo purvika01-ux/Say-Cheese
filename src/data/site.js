@@ -25,6 +25,7 @@ export const site = {
   location: 'Sanjay Place, Agra',
   hours: 'Open every day · 5pm – 12am',
   currency: '₹',
+  deliveryCharge: 45, // flat ₹ per order, added once at checkout
 }
 
 /**

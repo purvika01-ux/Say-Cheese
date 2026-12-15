@@ -4,7 +4,7 @@
 //
 //   id          unique, never change once customers have it in their cart
 //   flavour     plain flavour name shown under the fun name (and in the order)
-//   price       in ₹ (number), per 100 g tub
+//   price       in ₹ (number), per 250 g tub
 //   image       Unsplash photo id (see src/components/Img.jsx)
 //   src         OR a local photo in /public/images, given without the "-600.webp" ending
 //   badge       optional label on the card, or null
@@ -19,7 +19,7 @@ export const products = [
     name: 'Golden Smile',
     flavour: 'Lotus Biscoff Cheesecake',
     description: 'A creamy cheesecake loaded with irresistible Biscoff flavour.',
-    price: 200,
+    price: 299,
     badge: 'Bestseller',
     category: 'Indulgent',
     image: '1771220433638-173b9579d199',
@@ -30,7 +30,7 @@ export const products = [
     name: 'Cookie Smile',
     flavour: 'Oreo Cheesecake',
     description: 'Chocolatey, crunchy and creamy in every bite.',
-    price: 200,
+    price: 299,
     badge: 'Crowd Pleaser',
     category: 'Indulgent',
     image: '1594137466068-52fc4a194492',
@@ -42,7 +42,7 @@ export const products = [
     name: 'Blue Moon Smile',
     flavour: 'Blueberry Cheesecake',
     description: 'A dreamy creamy bite with a fruity blueberry topping.',
-    price: 200,
+    price: 299,
     badge: 'Fresh & Fruity',
     category: 'Fruity',
     image: '1533134242443-d4fd215305ad',
@@ -53,7 +53,7 @@ export const products = [
     name: 'Hazel Smile',
     flavour: 'Nutella Cheesecake',
     description: 'Silky cheesecake swirled with rich, chocolatey Nutella hazelnut goodness.',
-    price: 200,
+    price: 299,
     badge: 'New',
     category: 'Indulgent',
     src: '/images/nutella',
@@ -64,7 +64,7 @@ export const products = [
     name: 'Power Smile',
     flavour: 'Dark Chocolate Cheesecake',
     description: 'Our signature special: rich chocolate cheesecake with an added protein boost.',
-    price: 250,
+    price: 369,
     badge: 'Say Cheese Special',
     category: 'Special',
     special: true,

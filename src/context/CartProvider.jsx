@@ -97,11 +97,13 @@ export default function CartProvider({ children }) {
 
   const value = useMemo(() => {
     const items = lines.map((l) => ({ product: productById[l.id], qty: l.qty }))
-    const { count, subtotal } = cartTotals(items)
+    const { count, subtotal, delivery, total } = cartTotals(items)
     return {
       items,
       count,
       subtotal,
+      delivery,
+      total,
       maxQty: MAX_QTY,
       qtyOf: (id) => lines.find((l) => l.id === id)?.qty ?? 0,
       addItem,

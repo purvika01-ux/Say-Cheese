@@ -147,7 +147,7 @@ function ProductCard({ product, number, placement = '' }) {
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
           <p className="leading-none">
             <span className="font-serif text-[1.7rem] font-semibold">{formatPrice(product.price)}</span>
-            <span className="mt-1 block text-xs text-cocoa/55">per 100 g tub</span>
+            <span className="mt-1 block text-xs text-cocoa/55">per 250 g tub</span>
           </p>
           <AddToCartButton product={product} />
         </div>

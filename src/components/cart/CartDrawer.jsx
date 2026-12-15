@@ -30,7 +30,7 @@ function EmptyCart({ onBrowse }) {
 }
 
 export default function CartDrawer() {
-  const { items, count, subtotal, isCartOpen, closeCart, increment, decrement, removeItem, openCheckout, maxQty } =
+  const { items, count, subtotal, delivery, total, isCartOpen, closeCart, increment, decrement, removeItem, openCheckout, maxQty } =
     useCart()
   const panelRef = useOverlay(isCartOpen, closeCart)
 
@@ -139,17 +139,27 @@ export default function CartDrawer() {
 
                 {/* footer */}
                 <div className="border-t border-cocoa/10 bg-ivory/80 px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-cocoa/70">
-                      Subtotal · {count} item{count === 1 ? '' : 's'}
-                    </span>
+                  <dl className="space-y-1.5 text-sm">
+                    <div className="flex justify-between">
+                      <dt className="text-cocoa/70">
+                        Subtotal · {count} item{count === 1 ? '' : 's'}
+                      </dt>
+                      <dd className="font-semibold tabular-nums">{formatPrice(subtotal)}</dd>
+                    </div>
+                    <div className="flex justify-between">
+                      <dt className="text-cocoa/70">Delivery charges</dt>
+                      <dd className="font-semibold tabular-nums">{formatPrice(delivery)}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-2 flex items-baseline justify-between border-t border-dashed border-cocoa/20 pt-2">
+                    <span className="font-semibold">Total</span>
                     <motion.span
-                      key={subtotal}
+                      key={total}
                       initial={{ scale: 1.08 }}
                       animate={{ scale: 1 }}
                       className="font-serif text-2xl font-semibold tabular-nums"
                     >
-                      {formatPrice(subtotal)}
+                      {formatPrice(total)}
                     </motion.span>
                   </div>
                   <p className="mt-1 text-xs text-cocoa/55">Delivery details are confirmed with you on WhatsApp.</p>

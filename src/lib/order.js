@@ -20,15 +20,17 @@ export function validateCustomer({ name = '', phone = '', address = '' }) {
   return errors
 }
 
-/** Sums a list of { product, qty } lines. */
+/** Sums a list of { product, qty } lines, plus the flat delivery charge (once per order). */
 export function cartTotals(items) {
-  return items.reduce(
+  const { count, subtotal } = items.reduce(
     (acc, { product, qty }) => ({
       count: acc.count + qty,
       subtotal: acc.subtotal + product.price * qty,
     }),
     { count: 0, subtotal: 0 },
   )
+  const delivery = count > 0 ? site.deliveryCharge : 0
+  return { count, subtotal, delivery, total: subtotal + delivery }
 }
 
 /**
@@ -36,7 +38,7 @@ export function cartTotals(items) {
  * Nothing in here is hard-coded — every line comes from the arguments.
  */
 export function buildOrderMessage(items, customer) {
-  const { count, subtotal } = cartTotals(items)
+  const { count, subtotal, delivery, total } = cartTotals(items)
   const notes = customer.notes?.trim()
 
   const lines = [
@@ -64,7 +66,9 @@ export function buildOrderMessage(items, customer) {
 
   lines.push(
     `Total Items: ${count}`,
-    `*TOTAL AMOUNT: ${formatPrice(subtotal)}*`,
+    `Items Total: ${formatPrice(subtotal)}`,
+    `Delivery Charges: ${formatPrice(delivery)}`,
+    `*TOTAL AMOUNT: ${formatPrice(total)}*`,
     '',
     `Special Instructions: ${notes || 'None'}`,
     '',

@@ -79,7 +79,7 @@ function Field({ field, value, error, onChange, onBlur }) {
   )
 }
 
-function OrderSummary({ items, count, subtotal }) {
+function OrderSummary({ items, count, subtotal, delivery, total }) {
   return (
     <section aria-labelledby="summary-title" className="rounded-[1.6rem] bg-vanilla/70 p-5 ring-1 ring-cocoa/10">
       <h3 id="summary-title" className="font-serif text-xl font-medium">
@@ -104,9 +104,17 @@ function OrderSummary({ items, count, subtotal }) {
           <dt className="text-cocoa/70">Total items</dt>
           <dd className="font-semibold tabular-nums">{count}</dd>
         </div>
+        <div className="flex justify-between">
+          <dt className="text-cocoa/70">Subtotal</dt>
+          <dd className="font-semibold tabular-nums">{formatPrice(subtotal)}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="text-cocoa/70">Delivery charges</dt>
+          <dd className="font-semibold tabular-nums">{formatPrice(delivery)}</dd>
+        </div>
         <div className="flex items-baseline justify-between">
           <dt className="font-semibold">Order total</dt>
-          <dd className="font-serif text-2xl font-semibold tabular-nums">{formatPrice(subtotal)}</dd>
+          <dd className="font-serif text-2xl font-semibold tabular-nums">{formatPrice(total)}</dd>
         </div>
       </dl>
     </section>
@@ -114,7 +122,7 @@ function OrderSummary({ items, count, subtotal }) {
 }
 
 export default function CheckoutModal() {
-  const { items, count, subtotal, isCheckoutOpen, closeCheckout, openCart, customer, setCustomer, clearCart, showToast } =
+  const { items, count, subtotal, delivery, total, isCheckoutOpen, closeCheckout, openCart, customer, setCustomer, clearCart, showToast } =
     useCart()
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
@@ -275,7 +283,7 @@ export default function CheckoutModal() {
                   </div>
 
                   <div className="flex flex-col gap-5 md:sticky md:top-0 md:self-start">
-                    <OrderSummary items={items} count={count} subtotal={subtotal} />
+                    <OrderSummary items={items} count={count} subtotal={subtotal} delivery={delivery} total={total} />
 
                     {!isWhatsappConfigured && import.meta.env.DEV && (
                       <p className="rounded-xl bg-blush px-4 py-3 text-xs text-cocoa">
