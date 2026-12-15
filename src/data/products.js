@@ -22,8 +22,8 @@ export const products = [
     price: 299,
     badge: 'Bestseller',
     category: 'Indulgent',
-    image: '1771220433638-173b9579d199',
-    alt: 'Biscoff cheesecake slice with caramel biscuit crumble on top',
+    src: '/images/golden-smile',
+    alt: 'Lotus Biscoff cheesecake in a clear tub with a Biscoff biscuit and crumble on top',
   },
   {
     id: 'oreo',
@@ -33,9 +33,8 @@ export const products = [
     price: 299,
     badge: 'Crowd Pleaser',
     category: 'Indulgent',
-    image: '1594137466068-52fc4a194492',
-    focusY: 0.62,
-    alt: 'Slice of white cheesecake on an Oreo crust with an Oreo cookie on top',
+    src: '/images/cookie-smile',
+    alt: 'Oreo cheesecake in a clear tub, layered with Oreo crumb and topped with an Oreo cookie',
   },
   {
     id: 'blueberry',
@@ -45,8 +44,8 @@ export const products = [
     price: 299,
     badge: 'Fresh & Fruity',
     category: 'Fruity',
-    image: '1533134242443-d4fd215305ad',
-    alt: 'Blueberry cheesecake slice with a jammy blueberry layer',
+    src: '/images/blue-moon-smile',
+    alt: 'Blueberry cheesecake in a clear tub topped with glossy blueberry compote',
   },
   {
     id: 'nutella',
@@ -56,8 +55,8 @@ export const products = [
     price: 299,
     badge: 'New',
     category: 'Indulgent',
-    src: '/images/nutella',
-    alt: 'Slice of Nutella cheesecake with piped chocolate hazelnut topping on a white plate',
+    src: '/images/hazel-smile',
+    alt: 'Nutella cheesecake in a clear tub with a Nutella layer and chopped hazelnuts on top',
   },
   {
     id: 'power-protein',
@@ -69,8 +68,8 @@ export const products = [
     category: 'Special',
     special: true,
     tags: ['High protein', 'Chocolate'],
-    image: '1648471233533-a13856a7f3ab',
-    alt: 'Slice of rich chocolate cheesecake on a dark plate, with the whole cake behind',
+    src: '/images/power-smile',
+    alt: 'Dark chocolate cheesecake in a clear tub topped with chocolate chunks and chips',
   },
 ]
 
