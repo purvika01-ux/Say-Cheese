@@ -29,9 +29,10 @@ dist-ssr
 *Claude*
 *CLAUDE*
 
-# Marketing files kept off GitHub (reels, carousel, calendar, menu card, labels)
+# Marketing files kept off GitHub (reels, carousel, calendar, menu card, labels, feedback form)
 carousel/
 content-calendar/
 menu-card/
 print-labels/
 reel/
+feedback-form/

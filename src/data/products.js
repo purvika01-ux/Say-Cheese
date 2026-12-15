@@ -62,7 +62,7 @@ export const products = [
   {
     id: 'power-protein',
     name: 'Power Smile',
-    flavour: 'Chocolate Protein Cheesecake',
+    flavour: 'Dark Chocolate Cheesecake',
     description: 'Our signature special: rich chocolate cheesecake with an added protein boost.',
     price: 250,
     badge: 'Say Cheese Special',
