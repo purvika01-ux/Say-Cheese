@@ -6,6 +6,7 @@ import { formatPrice } from '../../lib/order'
 import { site } from '../../data/site'
 import { ease } from '../motion'
 import Img from '../Img'
+import Amount from '../Amount'
 import QuantityStepper from './QuantityStepper'
 import { Heart, Sparkle } from '../Doodles'
 
@@ -128,8 +129,8 @@ export default function CartDrawer() {
                               onIncrement={() => increment(product.id)}
                               onDecrement={() => decrement(product.id)}
                             />
-                            <span className="font-serif text-lg font-semibold tabular-nums">
-                              {formatPrice(product.price * qty)}
+                            <span className="text-lg font-bold">
+                              <Amount value={product.price * qty} />
                             </span>
                           </div>
                         </div>
@@ -172,9 +173,9 @@ export default function CartDrawer() {
                       key={total}
                       initial={{ scale: 1.08 }}
                       animate={{ scale: 1 }}
-                      className="font-serif text-2xl font-semibold tabular-nums"
+                      className="text-2xl font-bold tracking-tight"
                     >
-                      {formatPrice(total)}
+                      <Amount value={total} />
                     </motion.span>
                   </div>
                   <p className="mt-1 text-xs text-cocoa/55">Delivery details are confirmed with you on WhatsApp.</p>

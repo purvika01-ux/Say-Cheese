@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { AlertCircle, ArrowLeft, ExternalLink, Send, X } from 'lucide-react'
 import { useCart } from '../../context/cart'
 import useOverlay from '../../hooks/useOverlay'
+import Amount from '../Amount'
 import { buildOrderUrl, formatPrice, validateCustomer } from '../../lib/order'
 import { isWhatsappConfigured } from '../../data/site'
 import { ease } from '../motion'
@@ -116,7 +117,9 @@ function OrderSummary({ items, count, subtotal, delivery, freeDelivery, total })
         </div>
         <div className="flex items-baseline justify-between">
           <dt className="font-semibold">Order total</dt>
-          <dd className="font-serif text-2xl font-semibold tabular-nums">{formatPrice(total)}</dd>
+          <dd className="text-2xl font-bold tracking-tight">
+            <Amount value={total} />
+          </dd>
         </div>
       </dl>
     </section>

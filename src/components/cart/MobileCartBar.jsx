@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, ShoppingBag } from 'lucide-react'
 import { useCart } from '../../context/cart'
-import { formatPrice } from '../../lib/order'
+import Amount from '../Amount'
 
 /** Sticky "view cart" bar on phones & tablets whenever the cart has items. */
 export default function MobileCartBar() {
@@ -30,7 +30,7 @@ export default function MobileCartBar() {
               <span className="block text-sm text-cream/75">
                 {count} item{count === 1 ? '' : 's'} in your cart
               </span>
-              <span className="font-serif text-lg font-semibold">{formatPrice(subtotal)}</span>
+              <Amount value={subtotal} className="text-lg font-bold" />
             </span>
             <span className="flex items-center gap-1.5 font-semibold">
               View cart <ArrowRight className="h-4 w-4" aria-hidden="true" />

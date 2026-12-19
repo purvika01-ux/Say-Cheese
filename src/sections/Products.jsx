@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { Check, ShoppingBag } from 'lucide-react'
 import Img from '../components/Img'
+import Amount from '../components/Amount'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import { ease } from '../components/motion'
@@ -69,16 +70,6 @@ function AddToCartButton({ product }) {
         </motion.span>
       </AnimatePresence>
     </motion.button>
-  )
-}
-
-// Rupee sign drawn slightly smaller than the digits, so the number leads.
-function Amount({ value, className = '' }) {
-  return (
-    <span className={`font-sans tabular-nums ${className}`}>
-      <span className="mr-[0.04em] text-[0.8em] font-semibold">₹</span>
-      {Number(value).toLocaleString('en-IN')}
-    </span>
   )
 }
 
