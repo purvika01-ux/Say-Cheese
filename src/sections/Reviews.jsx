@@ -21,7 +21,7 @@ export default function Reviews() {
           variants={staggerParent}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: '0px 0px -80px 0px' }}
+          viewport={{ once: false, margin: '0px 0px -80px 0px' }}
           className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-6 lg:grid-cols-3 lg:gap-8"
         >
           {reviews.map((r, i) => (

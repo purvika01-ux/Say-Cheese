@@ -102,7 +102,7 @@ export default function Gallery() {
                   key={g.src}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                  viewport={{ once: false, margin: '0px 0px -40px 0px' }}
                   transition={{ duration: 0.8, ease, delay: c * 0.08 }}
                   // Columns end level: any spare height is shared by all photos in the column (taller photos
                   // take more, a few px each) so nothing gets visibly cropped; wide photos never stretch.

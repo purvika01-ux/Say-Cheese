@@ -20,7 +20,7 @@ export default function CallToAction() {
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: false, amount: 0.2 }}
         transition={{ duration: 1, ease }}
         className="grain relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-butter px-6 py-16 sm:px-12 sm:py-20 lg:rounded-[3.5rem] lg:px-20"
       >
@@ -80,7 +80,7 @@ export default function CallToAction() {
             <motion.span
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1, rotate: -10 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.5 }}
               className="absolute -top-2 -left-4 rounded-full bg-cocoa px-4 py-2 text-sm font-bold tracking-wide text-cream uppercase shadow-[var(--shadow-soft)]"
             >

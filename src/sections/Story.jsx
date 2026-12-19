@@ -21,7 +21,7 @@ export default function Story() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: false, amount: 0.15 }}
           className="relative mx-auto w-full max-w-md lg:mx-0"
         >
           <motion.div
@@ -45,7 +45,7 @@ export default function Story() {
             style={{ y: polaroidY }}
             initial={{ opacity: 0, rotate: 0 }}
             whileInView={{ opacity: 1, rotate: 7 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 1, ease, delay: 0.4 }}
             className="absolute -right-2 -bottom-10 w-32 bg-white p-2 pb-2.5 sm:-right-12 sm:-bottom-14 sm:w-52 sm:p-2.5 sm:pb-3 shadow-[var(--shadow-lift)]"
           >

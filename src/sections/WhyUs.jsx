@@ -44,7 +44,7 @@ function Feature({ f, i, align }) {
     <motion.div
       initial={{ opacity: 0, y: 40, x: align === 'left' ? -20 : 20 }}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
+      viewport={{ once: false, margin: '0px 0px -60px 0px' }}
       transition={{ duration: 0.8, ease, delay: (i % 2) * 0.15 }}
       className={`group relative rounded-[1.4rem] border border-cocoa/10 bg-cream p-4 shadow-[var(--shadow-soft)] transition-transform duration-500 sm:rounded-[2rem] sm:p-7 lg:order-none lg:hover:rotate-0 ${ORDER[i]} ${f.tilt}`}
     >
@@ -84,7 +84,7 @@ export default function WhyUs() {
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 1.1, ease }}
             className="relative order-first col-span-2 mx-auto my-6 h-64 w-64 sm:h-80 sm:w-80 lg:order-none lg:col-span-1 lg:h-[24rem] lg:w-[24rem]"
           >

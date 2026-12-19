@@ -82,7 +82,7 @@ function ProductCard({ product, number, placement = '' }) {
       initial={{ opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
+      viewport={{ once: false, margin: '0px 0px -60px 0px' }}
       transition={{ duration: 0.7, ease }}
       className={`group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-1 ring-cocoa/10 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] ${placement}`}
     >

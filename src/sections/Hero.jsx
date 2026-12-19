@@ -61,7 +61,7 @@ export default function Hero() {
                   </motion.span>
                 </span>
               ))}
-              <span className="relative inline-block overflow-hidden pb-[0.12em] align-bottom">
+              <span className="relative inline-block overflow-hidden pb-[0.3em] align-bottom">
                 <motion.span
                   className="relative z-10 inline-block font-semibold italic"
                   variants={word}
@@ -71,7 +71,8 @@ export default function Hero() {
                 >
                   cheesecake.
                 </motion.span>
-                <DrawnUnderline className="absolute right-0 bottom-[0.14em] left-0 h-[0.32em] w-full text-butter" />
+                {/* hand-drawn underline, sitting just below the word */}
+                <DrawnUnderline className="absolute right-0 bottom-[0.02em] left-0 h-[0.24em] w-full text-butter" />
               </span>
             </span>
           </h1>
