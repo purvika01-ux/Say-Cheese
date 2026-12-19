@@ -119,7 +119,7 @@ export function Float({ children, className = '', duration = 6, delay = 0, dista
 }
 
 /** Circular rotating text badge. */
-export function SpinBadge({ text = 'say cheese • baked with love • fresh daily • ', className = '', children }) {
+export function SpinBadge({ text = 'say cheese • made with love • fresh daily • ', className = '', children }) {
   const pathId = `circle-${useId().replace(/:/g, '')}`
   return (
     <div className={`relative grid place-items-center rounded-full ${className}`} aria-hidden="true">

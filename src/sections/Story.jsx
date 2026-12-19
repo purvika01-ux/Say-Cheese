@@ -4,7 +4,6 @@ import Img from '../components/Img'
 import Reveal from '../components/Reveal'
 import { ease } from '../components/motion'
 import Button from '../components/Button'
-import { BrandLogo } from '../components/Logo'
 import { Heart, Sparkle, Squiggle } from '../components/Doodles'
 import { whatsappLink } from '../data/site'
 
@@ -16,7 +15,7 @@ export default function Story() {
   const polaroidY = useTransform(scrollYProgress, [0, 1], [60, -60])
 
   return (
-    <section id="story" ref={ref} aria-labelledby="story-title" className="relative overflow-hidden py-16 sm:py-20">
+    <section id="story" ref={ref} aria-labelledby="story-title" className="relative -scroll-mt-2 overflow-hidden lg:-scroll-mt-10 pt-16 pb-12 sm:pt-20 sm:pb-14">
       <div className="mx-auto grid max-w-7xl items-center gap-20 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Images */}
         <motion.div
@@ -34,10 +33,8 @@ export default function Story() {
             className="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-lift)]"
           >
             <Img
-              id="1589793052434-1f7c60053f28"
-              alt="A baker pouring silky cream over a freshly baked cake"
-              ratio={1.25}
-              widths={[400, 700, 1000]}
+              src="/images/v-piping"
+              alt="Piping creamy cheesecake filling into Say Cheese tubs"
               sizes="(min-width: 1024px) 448px, 90vw"
               className="aspect-[4/5] w-full object-cover"
             />
@@ -50,17 +47,15 @@ export default function Story() {
             whileInView={{ opacity: 1, rotate: 7 }}
             viewport={{ once: true }}
             transition={{ duration: 1, ease, delay: 0.4 }}
-            className="absolute -right-3 -bottom-14 w-40 bg-white p-2.5 pb-3 shadow-[var(--shadow-lift)] sm:-right-12 sm:w-52"
+            className="absolute -right-2 -bottom-10 w-32 bg-white p-2 pb-2.5 sm:-right-12 sm:-bottom-14 sm:w-52 sm:p-2.5 sm:pb-3 shadow-[var(--shadow-lift)]"
           >
             <Img
-              id="1793804664143-a57a4976cd29"
-              alt="Fresh cheesecakes cooling on bakery shelves"
-              ratio={1}
-              widths={[240, 400]}
+              src="/images/v-bases-ready"
+              alt="Rows of tubs filled with biscuit and Oreo bases"
               sizes="208px"
               className="aspect-square w-full object-cover"
             />
-            <figcaption className="pt-2 text-center font-script text-xl leading-none">fresh out the oven!</figcaption>
+            <figcaption className="pt-1.5 text-center font-script text-base leading-none sm:pt-2 sm:text-xl">bases ready, layers next!</figcaption>
           </motion.figure>
 
           {/* tape + doodles */}
@@ -95,7 +90,7 @@ export default function Story() {
           </Reveal>
           <Reveal delay={0.18}>
             <p className="mt-7 text-lg leading-relaxed text-cocoa/80">
-              At Say Cheese, we believe happiness comes in little slices. What started with a love for
+              At Say Cheese, we believe happiness comes in little tubs. What started with a love for
               creamy, delicious cheesecakes turned into a dream of sharing that happiness with everyone.
             </p>
           </Reveal>
@@ -121,7 +116,6 @@ export default function Story() {
           </Reveal>
 
           <Reveal delay={0.36} className="mt-10 flex flex-col gap-6 border-t border-dashed border-cocoa/15 pt-8 sm:flex-row sm:items-center sm:gap-8">
-            <BrandLogo variant="full" className="h-28 self-start sm:h-32" />
             <div className="flex flex-col items-start gap-4">
               <p className="font-script text-3xl leading-none -rotate-2">
                 with love, <span className="text-honey">the Say Cheese team ♡</span>

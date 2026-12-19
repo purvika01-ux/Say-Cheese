@@ -29,12 +29,8 @@ dist-ssr
 *Claude*
 *CLAUDE*
 
-# Marketing files kept off GitHub (reels, carousel, calendar, menu card, labels, feedback form)
-carousel/
-content-calendar/
-menu-card/
-print-labels/
-reel/
-feedback-form/
-bag-topper/
-product-photos/
+# Everything not part of the website (reels, carousel, calendar, menu card, labels, feedback form, etc.)
+extras/
+
+# Raw WhatsApp photos/videos and their edited masters (large; web copies live in public/images)
+assets/real-media/

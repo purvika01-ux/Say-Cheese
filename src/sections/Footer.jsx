@@ -18,7 +18,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-cream text-cocoa">
+    <footer id="contact" aria-labelledby="contact-title" className="relative -scroll-mt-10 overflow-hidden bg-cream text-cocoa">
       <div aria-hidden="true" className="mx-auto h-px max-w-7xl bg-linear-to-r from-transparent via-caramel/60 to-transparent" />
       <Sparkle className="absolute top-20 right-[8%] h-9 w-9 text-caramel/70" />
       <Heart className="absolute top-44 left-[5%] hidden h-7 w-7 -rotate-12 text-caramel/60 md:block" />
@@ -44,7 +44,7 @@ export default function Footer() {
           <div>
             <p className="font-serif text-2xl font-medium">Say Cheese</p>
             <p className="mt-4 max-w-xs leading-relaxed text-cocoa/75">
-              Handcrafted cheesecakes baked in small batches — creamy, dreamy and made to turn ordinary days into little
+              Handcrafted no-bake cheesecakes made in small batches — creamy, dreamy and made to turn ordinary days into little
               celebrations.
             </p>
             <p className="mt-5 font-script text-2xl text-honey">Cheesecake fixes everything ♡</p>

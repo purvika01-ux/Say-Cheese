@@ -17,7 +17,7 @@ function EmptyCart({ onBrowse }) {
         <Heart className="absolute bottom-2 -left-2 h-6 w-6 text-caramel" filled />
       </div>
       <h3 className="mt-7 font-serif text-3xl font-medium">Your cart is feeling a little empty.</h3>
-      <p className="mt-3 max-w-xs text-cocoa/70">Good things come in slices — pick your favourites and we’ll do the rest.</p>
+      <p className="mt-3 max-w-xs text-cocoa/70">Good things come in tubs — pick your favourites and we’ll do the rest.</p>
       <a
         href="#cheesecakes"
         onClick={onBrowse}
@@ -64,7 +64,7 @@ export default function CartDrawer() {
               <div>
                 <p className="font-script text-xl leading-none text-honey">your sweet cart</p>
                 <h2 id="cart-title" className="mt-1 font-serif text-2xl font-medium">
-                  {count ? `${count} little slice${count === 1 ? '' : 's'} of happiness` : 'Your Cart'}
+                  {count ? `${count} little tub${count === 1 ? '' : 's'} of happiness` : 'Your Cart'}
                 </h2>
               </div>
               <button

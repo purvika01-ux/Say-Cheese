@@ -10,7 +10,7 @@ export default function CartButton() {
       type="button"
       onClick={openCart}
       aria-label={count ? `Open cart, ${count} item${count === 1 ? '' : 's'}` : 'Open cart (empty)'}
-      className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cocoa/15 bg-ivory text-cocoa transition-colors hover:bg-butter active:scale-95"
+      className="relative grid h-10 w-10 shrink-0 sm:h-11 sm:w-11 place-items-center rounded-full border border-cocoa/15 bg-ivory text-cocoa transition-colors hover:bg-butter active:scale-95"
     >
       <motion.span key={`bag-${count}`} initial={{ rotate: count ? -14 : 0 }} animate={{ rotate: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 10 }}>
         <ShoppingBag className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />

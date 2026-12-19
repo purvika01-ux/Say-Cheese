@@ -59,11 +59,11 @@ export default function Logo({ className = 'h-12 sm:h-14', withTagline = false, 
       {withTagline && (
         <span
           aria-hidden="true"
-          className="-mt-px flex items-center gap-1 font-serif text-[0.44rem] leading-none font-semibold tracking-[0.06em] whitespace-nowrap text-cocoa uppercase sm:text-[0.5rem]"
+          className="mt-0.5 flex items-center gap-1 font-serif text-[0.56rem] leading-none font-bold tracking-[0.04em] sm:tracking-[0.08em] whitespace-nowrap text-cocoa uppercase sm:text-[0.64rem]"
         >
-          <span className="h-px w-1.5 bg-caramel sm:w-2" />
+          <span className="h-px w-1.5 bg-caramel sm:w-2.5" />
           {site.tagline}
-          <span className="h-px w-1.5 bg-caramel sm:w-2" />
+          <span className="h-px w-1.5 bg-caramel sm:w-2.5" />
         </span>
       )}
     </a>

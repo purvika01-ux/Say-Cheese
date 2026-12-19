@@ -1,28 +1,90 @@
 // ─────────────────────────────────────────────────────────────
 // Gallery and review content. Products live in ./products.js.
-// `image` is an Unsplash photo id (see src/components/Img.jsx).
+// `src` is a real Say Cheese photo in /public/images (saved as -600/-900/-1200.webp).
+// `ratio` is the photo's height ÷ width, used to stack the gallery into even columns.
 // ─────────────────────────────────────────────────────────────
 
-// `ratio` = height / width, used to keep the masonry grid tidy.
+// Desktop/tablet order (chosen so the columns end level).
+// `web: false` = shown on phones only (left out of the desktop/tablet gallery).
 export const gallery = [
-  { image: '1672300742770-d286a1c0bd71', ratio: 1.25, caption: 'Biscoff layers', alt: 'Jar of layered Biscoff cheesecake with Lotus biscuits' },
-  { image: '1759975142115-23f8862b6748', ratio: 0.8, caption: 'Packed with love', alt: 'Pastries in elegant gift packaging beside a coffee' },
-  { image: '1779282833204-076de40e621f', ratio: 1, caption: 'Missing slice? Oops.', alt: 'Whole cheesecake with dark berry topping and one slice cut' },
-  { image: '1589793052434-1f7c60053f28', ratio: 1.3, caption: 'Behind the scenes', alt: 'Baker pouring cream over a cake in the kitchen' },
-  { image: '1693947471468-c1d404413a2f', ratio: 0.85, caption: 'Golden hour slice', alt: 'Biscoff cheesecake slice on a dark plate' },
-  { image: '1734987408480-c2916b5386bc', ratio: 1.2, caption: 'Dessert date', alt: 'Cheesecake with berries and a scoop of ice cream' },
-  { image: '1774660811169-1174148a4880', ratio: 1, caption: 'Party table goals', alt: 'Elegant dessert table with flowers and sweets' },
-  { image: '1695088957420-c3b97d1f1138', ratio: 0.8, caption: 'Blueberry crush', alt: 'Cheesecake slice with blueberries on a plate' },
-  { image: '1793804664143-a57a4976cd29', ratio: 1.25, caption: 'Fresh out of the oven', alt: 'Rows of freshly baked cheesecakes on bakery shelves' },
-  { image: '1630994210310-3b7c6d1bab48', ratio: 0.9, caption: 'Cookies & cream', alt: 'Close-up of an Oreo cookie on creamy cheesecake with cookie crumbs' },
-  { image: '1793383192684-006e687fa534', ratio: 1.2, caption: 'Hazelnut heaven', alt: 'Chocolate hazelnut cheesecake on a wooden cake stand' },
-  { image: '1676300185983-d5f242babe34', ratio: 0.85, caption: 'Coffee & cheesecake', alt: 'Cheesecake slice next to a cup of coffee' },
+  { src: '/images/g-new-nutella', ratio: 1.25, caption: 'Nutella love', alt: 'Nutella cheesecake tub topped with hazelnuts, showing the cheesecake and biscuit base layers' },
+  { src: '/images/g-bases-bowls', ratio: 1.25, caption: 'Crumbs, crumbs, crumbs', alt: 'Three bowls of crushed biscuit for the cheesecake bases' },
+  { src: '/images/g-nutella-card', ratio: 1.25, caption: 'Hazelnut crunch', alt: 'Nutella cheesecake tub with chopped hazelnuts beside a Say Cheese card' },
+  { src: '/images/v-piping', ratio: 1.25, caption: 'Piping every layer', alt: 'Piping creamy filling into cheesecake tubs' },
+  { src: '/images/g-lineup', ratio: 0.62, caption: 'Fresh batch', alt: 'Five Say Cheese cheesecake tubs lined up on a kitchen counter' },
+  { src: '/images/v-oreo-base', ratio: 1.25, caption: 'Oreo base going in', alt: 'Spooning Oreo crumb into a tub while other tubs hold biscuit bases' },
+  { src: '/images/g-new-darkchoc', ratio: 1.0, caption: 'Chocolate mood', alt: 'Dark chocolate cheesecake tub with chocolate ganache and chocolate shavings' },
+  { src: '/images/g-oreo-card', ratio: 1.25, web: false, caption: 'Oreo time', alt: 'Oreo cheesecake tub beside a Say Cheese card' },
+  { src: '/images/g-blueberry-card', ratio: 1.1, caption: 'Blueberry crush', alt: 'Blueberry cheesecake tub beside a Say Cheese card' },
+  { src: '/images/g-new-blueberry', ratio: 1.1, caption: 'Berry good', alt: 'Blueberry cheesecake tub topped with glossy blueberry compote' },
+  { src: '/images/g-new-biscoff', ratio: 1.15, caption: 'Biscoff layers', alt: 'Lotus Biscoff cheesecake tub with a Biscoff biscuit, crumbs and spread on top' },
+  { src: '/images/g-biscoff-card', ratio: 1.25, caption: 'Golden smile', alt: 'Biscoff cheesecake tub beside a Say Cheese card' },
+  { src: '/images/v-blueberry-layers', ratio: 1.2, caption: 'Layer by layer', alt: 'Side view of a blueberry cheesecake tub showing the compote, creamy filling and biscuit base' },
+  { src: '/images/g-flatlay-five', ratio: 1.1, caption: 'All five smiles', alt: 'Top view of five Say Cheese cheesecake tubs around a Say Cheese card' },
+  { src: '/images/g-five-top-white', ratio: 1.15, caption: 'Pick your smile', alt: 'Top view of five Say Cheese cheesecake tubs on a white table' },
+  { src: '/images/v-whipping', ratio: 1.25, caption: 'Whipping the cream cheese', alt: 'Hand mixer whipping cream cheese filling in a bowl' },
+  { src: '/images/g-new-oreo', ratio: 1.25, caption: 'Cookies & cream', alt: 'Oreo cheesecake tub topped with Oreo crumbs and a whole Oreo cookie' },
+  { src: '/images/v-bases-ready', ratio: 1.0, caption: 'Bases ready', alt: 'Rows of tubs filled with biscuit and Oreo bases' },
+  { src: '/images/g-smile-trail', ratio: 0.657, caption: 'Smile trail', alt: 'Five Say Cheese cheesecake tubs arranged in a smile on a black counter' },
+  { src: '/images/v-oreo-layers', ratio: 1.2, web: false, caption: 'Oreo on top', alt: 'Side view of an Oreo cheesecake tub with a whole Oreo cookie on top' },
+  { src: '/images/g-darkchoc-card', ratio: 1.0, web: false, caption: 'Dark & dreamy', alt: 'Dark chocolate cheesecake tub beside a Say Cheese card' },
+]
+
+// Desktop (4 columns) and tablet (3 columns) layouts: which photos go in each column, top to bottom.
+// Chosen so every column ends level; Biscoff layers is the first photo; Bases ready starts a column;
+// Layer by layer and Smile trail sit mid/lower;
+// Smile trail and Fresh batch never touch; Golden smile and Blueberry crush are in different columns;
+// photos of the same flavour never touch.
+export const galleryColumns = {
+  4: [
+    ['/images/g-new-biscoff', '/images/g-new-darkchoc', '/images/g-smile-trail', '/images/g-blueberry-card', '/images/g-five-top-white'],
+    ['/images/v-bases-ready', '/images/g-lineup', '/images/g-new-blueberry', '/images/g-flatlay-five', '/images/v-blueberry-layers'],
+    ['/images/g-nutella-card', '/images/v-piping', '/images/g-biscoff-card', '/images/v-whipping'],
+    ['/images/g-new-oreo', '/images/g-new-nutella', '/images/v-oreo-base', '/images/g-bases-bowls'],
+  ],
+  3: [
+    ['/images/g-new-biscoff', '/images/g-nutella-card', '/images/g-five-top-white', '/images/g-new-nutella', '/images/g-smile-trail', '/images/v-piping'],
+    ['/images/v-bases-ready', '/images/g-flatlay-five', '/images/g-bases-bowls', '/images/g-new-darkchoc', '/images/g-biscoff-card', '/images/g-new-blueberry'],
+    ['/images/g-lineup', '/images/g-blueberry-card', '/images/v-oreo-base', '/images/v-blueberry-layers', '/images/v-whipping', '/images/g-new-oreo'],
+  ],
+}
+
+// Phone order. The first `galleryMobileVisible` photos show straight away; the rest open with “View more”.
+// Phones show two photos per row, left then right, so this list is the reading order.
+// (Dark & dreamy, Oreo on top, Layer by layer and Oreo time are left out on phones; the photos with the Say Cheese card only
+// appear under “View more”, never stacked on each other.)
+export const galleryMobileVisible = 12
+export const galleryMobileOrder = [
+  '/images/g-new-oreo',
+  '/images/v-bases-ready',
+  '/images/v-piping',
+  '/images/g-new-darkchoc',
+  '/images/g-new-nutella',
+  '/images/g-bases-bowls',
+  '/images/g-flatlay-five',
+  '/images/v-whipping',
+  '/images/g-new-blueberry',
+  '/images/v-oreo-base',
+  '/images/g-lineup',
+  '/images/g-new-biscoff',
+  // ── under “View more” (column placement below in galleryMobileMore) ──
+  '/images/g-nutella-card',
+  '/images/g-smile-trail',
+  '/images/g-blueberry-card',
+  '/images/g-five-top-white',
+  '/images/g-biscoff-card',
+]
+
+// Phones, after “View more”: which extra photos go in the left / right column (keeps the columns level).
+export const galleryMobileMore = [
+  ['/images/g-nutella-card', '/images/g-smile-trail', '/images/g-blueberry-card'],
+  ['/images/g-five-top-white', '/images/g-biscoff-card'],
 ]
 
 // Placeholder testimonials — replace with real customer love notes.
 export const reviews = [
   { quote: 'The Biscoff cheesecake is literally heaven!', name: 'Riya S.', note: 'Golden Smile' },
-  { quote: 'Not me finishing the entire slice in five minutes.', name: 'Aarav M.', note: 'Hazel Smile' },
+  { quote: 'Not me finishing the entire tub in five minutes.', name: 'Aarav M.', note: 'Hazel Smile' },
   { quote: 'Pretty, delicious and totally worth it.', name: 'Simran K.', note: 'Blue Moon Smile' },
   { quote: 'Ordered for my bestie’s birthday and now we’re both obsessed.', name: 'Ishita P.', note: 'Golden Smile' },
   { quote: 'Creamiest cheesecake in town. My hostel group chat agrees.', name: 'Kabir J.', note: 'Cookie Smile' },

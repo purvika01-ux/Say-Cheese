@@ -21,7 +21,7 @@ export const site = {
   },
 
   phone: '+91 98371 82378',
-  email: 'hello@saycheesecakes.in',
+  email: 'saycheeseagra@gmail.com',
   location: 'Sanjay Place, Agra',
   hours: 'Open every day · 5pm – 12am',
   currency: '₹',
@@ -37,7 +37,7 @@ export const site = {
  * just drop it into /public/brand and update these paths.
  */
 export const brandLogo = {
-  // Official logo (from print-labels/logo/say-cheese-logo-round-square.png), cream background cut away
+  // Official logo (from extras/print-labels/logo/say-cheese-logo-round-square.png), cream background cut away
   full: '/brand/say-cheese-logo-official-transparent.webp', // wordmark + tagline (1450 × 923)
   fullRatio: 1450 / 923,
   // navbar: the same full logo with the tagline 1.25x larger (same gap), sized for the navbar (125 × 80)
@@ -56,8 +56,8 @@ export const brandLogo = {
  */
 export const offerBar = {
   show: true,
-  text: 'Flat 20% off on your first order',
-  shortText: 'Flat 20% off on your first order', // used on small phones
+  text: 'Flat 10% off on your first order',
+  shortText: 'Flat 10% off on your first order', // used on small phones
   linkLabel: 'Order now',
   href: '#cheesecakes',
 }
@@ -74,6 +74,7 @@ export const navLinks = [
   { href: '#cheesecakes', label: 'Our Cheesecakes' },
   { href: '#story', label: 'Our Story' },
   { href: '#gallery', label: 'Gallery' },
+  { href: '#love-notes', label: 'Love Notes' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -82,6 +83,6 @@ export const microcopy = [
   'One bite closer to happiness',
   'Made for your sweet tooth',
   'You had me at cheesecake',
-  'Good things come in slices',
-  'Baked fresh in small batches',
+  'Good things come in tubs',
+  'Made fresh in small batches',
 ]

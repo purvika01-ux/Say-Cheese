@@ -80,16 +80,13 @@ export default function Hero() {
             {...fadeUp(0.9)}
             className="mx-auto mt-7 max-w-md text-lg leading-relaxed text-cocoa/75 lg:mx-0"
           >
-            Made with love, topped with happiness, and baked to make your day a little sweeter.
+            Made with love, topped with happiness, and chilled to make your day a little sweeter.
           </motion.p>
 
           <motion.div
             {...fadeUp(1.05)}
             className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
           >
-            <Button href="#cheesecakes" size="lg" arrow className="w-full sm:w-auto">
-              Explore Cheesecakes
-            </Button>
             <Button
               href="#cheesecakes"
               onClick={(e) => {
@@ -98,9 +95,9 @@ export default function Hero() {
                   openCart()
                 }
               }}
-              variant="butter"
               size="lg"
               icon={Heart}
+              arrow
               className="w-full sm:w-auto"
             >
               Order Your Happiness
@@ -111,7 +108,7 @@ export default function Hero() {
             {...fadeUp(1.2)}
             className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-cocoa/70 lg:justify-start"
           >
-            {['Baked fresh daily', 'Small batches', 'Made with real love'].map((t) => (
+            {['No-bake & fresh', 'Small batches', 'Made with real love'].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Sparkle className="h-3.5 w-3.5 text-caramel" />
                 {t}
@@ -136,13 +133,14 @@ export default function Hero() {
             transition={{ duration: 1.4, ease, delay: 0.2 }}
             className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[6px] border-cream shadow-[var(--shadow-lift)]"
           >
-            <motion.div style={{ y: imgY }} className="absolute -inset-y-12 inset-x-0">
-              {/* Sharpened from the full-resolution original; files in /public/images */}
+            {/* phones: photo sits higher in the frame so the tub base is never cut off */}
+            <motion.div style={{ y: imgY }} className="absolute inset-x-0 -top-20 bottom-0 sm:-inset-y-12">
+              {/* Real Say Cheese photo (new shoot), files in /public/images */}
               <img
-                src="/images/hero-biscoff-slice-900.webp"
-                srcSet="/images/hero-biscoff-slice-900.webp 900w, /images/hero-biscoff-slice-1300.webp 1300w"
+                src="/images/hero-real-900.webp"
+                srcSet="/images/hero-real-900.webp 900w, /images/hero-real-1300.webp 1300w"
                 sizes="(min-width: 1024px) 420px, 80vw"
-                alt="Slice of Lotus Biscoff cheesecake with caramel drizzle and a Biscoff biscuit"
+                alt="Say Cheese Nutella cheesecake tub topped with hazelnuts, showing its creamy layers and biscuit base"
                 width={900}
                 height={1305}
                 loading="eager"
@@ -153,7 +151,7 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* round slice photo */}
+          {/* round top-view photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
             animate={{ opacity: 1, scale: 1, rotate: -6 }}
@@ -161,10 +159,8 @@ export default function Hero() {
             className="absolute -bottom-8 -left-6 h-32 w-32 overflow-hidden rounded-full border-[5px] border-cream shadow-[var(--shadow-soft)] sm:-left-12 sm:h-40 sm:w-40"
           >
             <Img
-              id="1708175313814-679cb8e90d2e"
-              alt="Slice of cheesecake drizzled with chocolate"
-              ratio={1}
-              widths={[200, 320, 480]}
+              src="/images/hero-top-biscoff"
+              alt="Top view of a Say Cheese Lotus Biscoff cheesecake with a Biscoff biscuit and crumbs"
               sizes="160px"
               eager
               className="h-full w-full object-cover"
@@ -178,7 +174,7 @@ export default function Hero() {
             transition={{ duration: 0.8, ease, delay: 1.1 }}
             className="absolute -top-4 -right-3 sm:-right-8"
           >
-            <SpinBadge className="h-24 w-24 bg-cocoa text-cream sm:h-28 sm:w-28">
+            <SpinBadge text="say cheese • made with love • fresh daily • " className="h-24 w-24 bg-cocoa text-cream sm:h-28 sm:w-28">
               <Heart className="h-7 w-7 text-strawberry" filled />
             </SpinBadge>
           </motion.div>
@@ -190,7 +186,7 @@ export default function Hero() {
           <Float className="right-1/4 -bottom-12 text-caramel" delay={1.7} duration={7}>
             <Heart className="h-8 w-8" filled />
           </Float>
-          <Float className="top-1/2 -right-4 text-cocoa sm:-right-14" delay={1.9} duration={8}>
+          <Float className="top-1/2 -right-7 text-cocoa sm:-right-14" delay={1.9} duration={8}>
             <Smiley className="h-9 w-9" />
           </Float>
           <Float className="-top-14 right-1/4 text-caramel" delay={2.1} duration={6.5} rotate={3}>

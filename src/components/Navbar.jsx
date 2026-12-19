@@ -54,7 +54,7 @@ export default function Navbar() {
             : 'py-2'
         }`}
       >
-        <Logo variant="nav" className="h-14 sm:h-16" />
+        <Logo variant="wordmark" withTagline className="h-10 sm:h-12" />
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => (
@@ -70,12 +70,15 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:block">
-            <Button href="#cheesecakes" size="sm" icon={Heart}>
-              Order Now
-            </Button>
-          </span>
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <Button
+            href="#cheesecakes"
+            size="sm"
+            icon={Heart}
+            className="!min-h-10 !px-4 !text-[0.8rem] max-sm:[&>svg]:hidden sm:!min-h-11 sm:!px-5 sm:!text-sm"
+          >
+            Order Now
+          </Button>
           <CartButton />
           <button
             type="button"
@@ -83,7 +86,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid h-11 w-11 place-items-center rounded-full bg-butter text-cocoa transition-transform active:scale-90 lg:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-butter sm:h-11 sm:w-11 text-cocoa transition-transform active:scale-90 lg:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -122,7 +125,16 @@ export default function Navbar() {
                 >
                   <a
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      // Close the menu first, then scroll once the page is unlocked and the offer
+                      // strip is back — otherwise the strip slides in afterwards and hides the top of the section.
+                      e.preventDefault()
+                      setOpen(false)
+                      setTimeout(() => {
+                        document.querySelector(l.href)?.scrollIntoView({ behavior: 'smooth' })
+                        history.replaceState(null, '', l.href)
+                      }, 60)
+                    }}
                     className="flex items-baseline gap-4 py-2.5 font-serif text-[2.4rem] leading-tight font-medium italic"
                   >
                     <span aria-hidden="true" className="font-sans text-sm not-italic text-honey">0{i + 1}</span>
@@ -139,13 +151,10 @@ export default function Navbar() {
             >
               <p className="font-script text-2xl text-honey">Cheesecake fixes everything ♡</p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Button href="#cheesecakes" icon={Heart} size="lg" onClick={() => setOpen(false)}>
-                  Order Now
-                </Button>
-                <Button href={whatsappLink()} variant="outline" icon={WhatsAppIcon} size="lg">
+                <Button href={whatsappLink()} variant="outline" icon={WhatsAppIcon} size="lg" className="!gap-2.5 !text-[1.12rem] [&>svg]:!h-[1.4rem] [&>svg]:!w-[1.4rem]">
                   Chat with us
                 </Button>
-                <Button href={site.instagramUrl} variant="outline" icon={InstagramIcon} size="lg" aria-label="Instagram">
+                <Button href={site.instagramUrl} variant="outline" icon={InstagramIcon} size="lg" aria-label="Instagram" className="!gap-2.5 !text-[1.12rem] [&>svg]:!h-[1.4rem] [&>svg]:!w-[1.4rem]">
                   Instagram
                 </Button>
               </div>

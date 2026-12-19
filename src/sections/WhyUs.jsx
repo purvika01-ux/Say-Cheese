@@ -9,7 +9,7 @@ const features = [
   {
     icon: HeartHandshake,
     title: 'Made With Love',
-    text: 'Every slice is prepared with care.',
+    text: 'Every tub is prepared with care.',
     color: 'bg-blush',
     tilt: 'lg:-rotate-2',
   },
@@ -46,23 +46,22 @@ function Feature({ f, i, align }) {
       whileInView={{ opacity: 1, y: 0, x: 0 }}
       viewport={{ once: true, margin: '0px 0px -60px 0px' }}
       transition={{ duration: 0.8, ease, delay: (i % 2) * 0.15 }}
-      className={`group relative rounded-[2rem] border border-cocoa/10 bg-cream p-6 shadow-[var(--shadow-soft)] transition-transform duration-500 sm:p-7 lg:order-none lg:hover:rotate-0 ${ORDER[i]} ${f.tilt}`}
+      className={`group relative rounded-[1.4rem] border border-cocoa/10 bg-cream p-4 shadow-[var(--shadow-soft)] transition-transform duration-500 sm:rounded-[2rem] sm:p-7 lg:order-none lg:hover:rotate-0 ${ORDER[i]} ${f.tilt}`}
     >
-      <span className="absolute top-5 right-6 font-script text-3xl text-cocoa/25">0{i + 1}</span>
       <div
-        className={`grid h-14 w-14 place-items-center rounded-[1.1rem] ${f.color} ring-1 ring-cocoa/10 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110`}
+        className={`grid h-11 w-11 place-items-center rounded-[0.9rem] sm:h-14 sm:w-14 sm:rounded-[1.1rem] ${f.color} ring-1 ring-cocoa/10 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110`}
       >
-        <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
+        <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} aria-hidden="true" />
       </div>
-      <h3 className="mt-5 font-serif text-2xl leading-tight font-medium">{f.title}</h3>
-      <p className="mt-2 text-cocoa/70">{f.text}</p>
+      <h3 className="mt-3 font-serif text-lg leading-tight font-medium sm:mt-5 sm:text-2xl">{f.title}</h3>
+      <p className="mt-1.5 text-sm leading-snug text-cocoa/70 sm:mt-2 sm:text-base">{f.text}</p>
     </motion.div>
   )
 }
 
 export default function WhyUs() {
   return (
-    <section aria-labelledby="why-title" className="grain relative overflow-hidden bg-vanilla py-16 sm:py-20">
+    <section aria-labelledby="why-title" className="grain relative overflow-hidden bg-vanilla pt-10 pb-16 sm:pt-12 sm:pb-20">
       <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-cream to-transparent" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
@@ -75,7 +74,7 @@ export default function WhyUs() {
           }
         />
 
-        <div className="mt-12 grid items-center gap-7 md:grid-cols-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+        <div className="mt-12 grid grid-cols-2 items-stretch gap-3 sm:gap-7 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-10">
           <div className="contents lg:grid lg:gap-10">
             <Feature f={features[0]} i={0} align="left" />
             <Feature f={features[2]} i={2} align="left" />
@@ -87,25 +86,23 @@ export default function WhyUs() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.1, ease }}
-            className="relative order-first mx-auto my-6 h-64 w-64 sm:h-80 sm:w-80 md:col-span-2 lg:order-none lg:col-span-1 lg:h-[24rem] lg:w-[24rem]"
+            className="relative order-first col-span-2 mx-auto my-6 h-64 w-64 sm:h-80 sm:w-80 lg:order-none lg:col-span-1 lg:h-[24rem] lg:w-[24rem]"
           >
             <div className="absolute -inset-5 rounded-full border-2 border-dashed border-caramel/60" aria-hidden="true" />
             <div className="h-full w-full overflow-hidden rounded-full border-[6px] border-cream shadow-[var(--shadow-lift)]">
               <Img
-                id="1567171466295-4afa63d45416"
-                alt="Cheesecake topped with fresh blueberries and berries"
-                ratio={1}
-                widths={[320, 500, 800]}
+                src="/images/biscoff-new-square"
+                alt="Say Cheese Lotus Biscoff cheesecake tub with a Biscoff biscuit and crumbs on top"
                 sizes="(min-width: 1024px) 384px, 320px"
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="absolute -right-4 -bottom-2">
+            <div className="absolute -right-2 -bottom-1 sm:-right-4 sm:-bottom-2">
               <SpinBadge
                 text="too pretty • to resist • too good • to share • "
-                className="h-24 w-24 bg-butter text-cocoa"
+                className="h-[4.5rem] w-[4.5rem] bg-butter text-cocoa sm:h-24 sm:w-24"
               >
-                <Smiley className="h-8 w-8 text-cocoa" />
+                <Smiley className="h-6 w-6 text-cocoa sm:h-8 sm:w-8" />
               </SpinBadge>
             </div>
             <Float className="-top-6 -left-2 text-cocoa" delay={0.3}>

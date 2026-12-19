@@ -16,7 +16,7 @@ export default function CallToAction() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-8, 8])
 
   return (
-    <section ref={ref} aria-labelledby="cta-title" className="px-3 py-12 sm:px-5 sm:py-16">
+    <section ref={ref} aria-labelledby="cta-title" className="px-3 pt-4 pb-12 sm:px-5 sm:py-16">
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -42,7 +42,7 @@ export default function CallToAction() {
             </Reveal>
             <Reveal delay={0.2}>
               <p className="mx-auto mt-6 max-w-md text-lg text-cocoa/80 lg:mx-0">
-                Your happiness is just one slice away.
+                Your happiness is just one tub away.
               </p>
             </Reveal>
             <Reveal delay={0.3} className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
@@ -71,10 +71,8 @@ export default function CallToAction() {
               className="absolute inset-4 overflow-hidden rounded-full border-[6px] border-cream shadow-[var(--shadow-lift)]"
             >
               <Img
-                id="1660099034167-dfc8d706594a"
-                alt="Whole Oreo cheesecake topped with cookie crumbs"
-                ratio={1}
-                widths={[320, 500, 800]}
+                src="/images/oreo-new-square"
+                alt="Say Cheese Oreo cheesecake tub topped with Oreo crumbs and a whole Oreo"
                 sizes="(min-width: 640px) 384px, 288px"
                 className="h-full w-full object-cover"
               />

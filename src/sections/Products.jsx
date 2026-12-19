@@ -103,8 +103,8 @@ function ProductCard({ product, number, placement = '' }) {
           className="pointer-events-none absolute inset-0 bg-linear-to-t from-cocoa-deep/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
         {product.badge && (
-          <span className={`absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.68rem] font-bold tracking-[0.14em] uppercase shadow-sm ${special ? 'bg-caramel text-cocoa-deep' : 'bg-cocoa text-butter'}`}>
-            <Sparkle className={`h-3 w-3 ${special ? 'text-cocoa-deep' : 'text-caramel'}`} />
+          <span className={`absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] sm:top-4 sm:left-4 sm:px-3 sm:text-[0.6rem] uppercase shadow-sm ${special ? 'bg-caramel text-cocoa-deep' : 'bg-cocoa text-butter'}`}>
+            <Sparkle className={`h-2.5 w-2.5 ${special ? 'text-cocoa-deep' : 'text-caramel'}`} />
             {product.badge}
           </span>
         )}
@@ -161,7 +161,7 @@ export default function Products() {
   const shown = active === 'All' ? products : products.filter((p) => p.category === active)
 
   return (
-    <section id="cheesecakes" aria-labelledby="cheesecakes-title" className="relative py-16 sm:py-20">
+    <section id="cheesecakes" aria-labelledby="cheesecakes-title" className="relative -scroll-mt-10 pt-16 pb-6 sm:pt-20 sm:pb-8">
       <Sparkle className="absolute top-24 left-[8%] hidden h-8 w-8 text-caramel md:block" />
       <Heart className="absolute top-40 right-[10%] hidden h-7 w-7 rotate-12 text-caramel md:block" />
 
@@ -169,7 +169,7 @@ export default function Products() {
         <SectionHeading
           id="cheesecakes-title"
           eyebrow="the collection"
-          title="A little slice of happiness."
+          title="A little tub of happiness."
           subtitle="Meet your new favourite obsession."
         />
 
@@ -220,7 +220,7 @@ export default function Products() {
 
         <Reveal className="mt-10 text-center">
           <p className="font-script text-2xl text-cocoa/80">
-            Can’t decide? <span className="text-honey">Good things come in slices</span> — mix &amp; match as many as you
+            Can’t decide? <span className="text-honey">Good things come in tubs</span> — mix &amp; match as many as you
             like ♡
           </p>
         </Reveal>
