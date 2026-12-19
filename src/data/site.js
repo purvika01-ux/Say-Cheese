@@ -26,6 +26,7 @@ export const site = {
   hours: 'Open every day · 5pm – 12am',
   currency: '₹',
   deliveryCharge: 45, // flat ₹ per order, added once at checkout
+  freeDeliveryFrom: 500, // cart subtotal (₹) at which delivery becomes free
 }
 
 /**
@@ -56,8 +57,8 @@ export const brandLogo = {
  */
 export const offerBar = {
   show: true,
-  text: 'Flat 10% off on your first order',
-  shortText: 'Flat 10% off on your first order', // used on small phones
+  text: 'Free delivery on orders above ₹500',
+  shortText: 'Free delivery on orders above ₹500', // used on small phones
   linkLabel: 'Order now',
   href: '#cheesecakes',
 }

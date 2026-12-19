@@ -8,9 +8,9 @@ import { ease } from '../components/motion'
 import { Heart, Sparkle } from '../components/Doodles'
 import { products } from '../data/products'
 import { useCart } from '../context/cart'
-import { formatPrice } from '../lib/order'
 
 const categories = ['All', ...new Set(products.map((p) => p.category))]
+const hasLaunchOffer = products.some((p) => p.mrp && p.mrp > p.price)
 
 // Cards sit on a 4-column (tablet) / 6-column (desktop) grid, two columns each,
 // so a short last row (e.g. 3 + 2) is centred instead of leaving a gap.
@@ -69,6 +69,40 @@ function AddToCartButton({ product }) {
         </motion.span>
       </AnimatePresence>
     </motion.button>
+  )
+}
+
+// Rupee sign drawn slightly smaller than the digits, so the number leads.
+function Amount({ value, className = '' }) {
+  return (
+    <span className={`font-sans tabular-nums ${className}`}>
+      <span className="mr-[0.04em] text-[0.8em] font-semibold">₹</span>
+      {Number(value).toLocaleString('en-IN')}
+    </span>
+  )
+}
+
+function Price({ product }) {
+  const { price, mrp } = product
+  const onOffer = mrp && mrp > price
+  return (
+    <p className="leading-none">
+      <span className="sr-only">{onOffer ? `Launch price ₹${price}, was ₹${mrp}` : `Price ₹${price}`}</span>
+      <span aria-hidden="true" className="flex items-baseline gap-2">
+        <Amount value={price} className="text-[1.75rem] font-bold tracking-tight text-cocoa" />
+        {onOffer && (
+          // One text run, so the line-through is a single unbroken strike across ₹ and digits.
+          <s className="font-sans text-lg font-medium text-neutral-400 tabular-nums decoration-neutral-400 decoration-[1.5px]">
+            ₹{Number(mrp).toLocaleString('en-IN')}
+          </s>
+        )}
+      </span>
+      {onOffer && (
+        <span aria-hidden="true" className="mt-2 block whitespace-nowrap text-[0.66rem] font-bold tracking-[0.12em] text-honey uppercase">
+          Save ₹{mrp - price}
+        </span>
+      )}
+    </p>
   )
 }
 
@@ -145,10 +179,7 @@ function ProductCard({ product, number, placement = '' }) {
           </ul>
         )}
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
-          <p className="leading-none">
-            <span className="font-serif text-[1.7rem] font-semibold">{formatPrice(product.price)}</span>
-            <span className="mt-1 block text-xs text-cocoa/55">per 250 g tub</span>
-          </p>
+          <Price product={product} />
           <AddToCartButton product={product} />
         </div>
       </div>
@@ -173,8 +204,23 @@ export default function Products() {
           subtitle="Meet your new favourite obsession."
         />
 
+        {/* launch offer */}
+        {hasLaunchOffer && (
+          <Reveal delay={0.05} className="mt-8 flex justify-center">
+            <p className="relative inline-flex flex-col items-center gap-1 rounded-[1.4rem] bg-cocoa px-6 py-3.5 text-center text-cream shadow-[var(--shadow-soft)] md:flex-row md:gap-3 md:rounded-full md:py-3">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.7rem] font-bold tracking-[0.2em] text-butter uppercase">
+                <Sparkle className="h-3 w-3 text-caramel" /> Launch offer <Sparkle className="h-3 w-3 text-caramel" />
+              </span>
+              <span className="hidden h-4 w-px bg-cream/25 md:block" aria-hidden="true" />
+              <span className="text-sm">
+                <strong className="font-semibold text-butter">₹100 off every tub</strong> — special prices to celebrate our launch ♡
+              </span>
+            </p>
+          </Reveal>
+        )}
+
         {/* category filter */}
-        <Reveal delay={0.1} className="mt-10 flex justify-center">
+        <Reveal delay={0.1} className={`${hasLaunchOffer ? 'mt-6' : 'mt-10'} flex justify-center`}>
           <LayoutGroup id="filters">
             <div
               role="group"
@@ -205,7 +251,7 @@ export default function Products() {
           </LayoutGroup>
         </Reveal>
 
-        <motion.div layout className="mt-10 grid auto-rows-fr gap-7 sm:grid-cols-4 lg:grid-cols-6 lg:gap-8">
+        <motion.div layout className="mt-10 grid gap-7 sm:auto-rows-fr sm:grid-cols-4 lg:grid-cols-6 lg:gap-8">
           <AnimatePresence mode="popLayout">
             {shown.map((p, i) => (
               <ProductCard

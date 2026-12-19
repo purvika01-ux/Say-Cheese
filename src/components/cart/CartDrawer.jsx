@@ -3,6 +3,7 @@ import { ArrowRight, ShoppingBag, Trash2, X } from 'lucide-react'
 import { useCart } from '../../context/cart'
 import useOverlay from '../../hooks/useOverlay'
 import { formatPrice } from '../../lib/order'
+import { site } from '../../data/site'
 import { ease } from '../motion'
 import Img from '../Img'
 import QuantityStepper from './QuantityStepper'
@@ -30,7 +31,7 @@ function EmptyCart({ onBrowse }) {
 }
 
 export default function CartDrawer() {
-  const { items, count, subtotal, delivery, total, isCartOpen, closeCart, increment, decrement, removeItem, openCheckout, maxQty } =
+  const { items, count, subtotal, delivery, freeDelivery, toFreeDelivery, total, isCartOpen, closeCart, increment, decrement, removeItem, openCheckout, maxQty } =
     useCart()
   const panelRef = useOverlay(isCartOpen, closeCart)
 
@@ -148,9 +149,23 @@ export default function CartDrawer() {
                     </div>
                     <div className="flex justify-between">
                       <dt className="text-cocoa/70">Delivery charges</dt>
-                      <dd className="font-semibold tabular-nums">{formatPrice(delivery)}</dd>
+                      <dd className="font-semibold tabular-nums">
+                        {freeDelivery ? (
+                          <>
+                            <s className="mr-1.5 font-normal text-cocoa/45">{formatPrice(site.deliveryCharge)}</s>
+                            <span className="text-honey">FREE</span>
+                          </>
+                        ) : (
+                          formatPrice(delivery)
+                        )}
+                      </dd>
                     </div>
                   </dl>
+                  <p className={`mt-2 rounded-xl px-3 py-2 text-xs font-semibold ${freeDelivery ? 'bg-butter/50 text-cocoa' : 'bg-blush/40 text-cocoa/80'}`}>
+                    {freeDelivery
+                      ? 'Yay! You’ve unlocked free delivery ♡'
+                      : `Add ${formatPrice(toFreeDelivery)} more for free delivery`}
+                  </p>
                   <div className="mt-2 flex items-baseline justify-between border-t border-dashed border-cocoa/20 pt-2">
                     <span className="font-semibold">Total</span>
                     <motion.span

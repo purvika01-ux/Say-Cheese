@@ -4,7 +4,8 @@
 //
 //   id          unique, never change once customers have it in their cart
 //   flavour     plain flavour name shown under the fun name (and in the order)
-//   price       in ₹ (number), per 250 g tub
+//   price       in ₹ (number), what the customer pays
+//   mrp         optional original price in ₹, shown struck through (launch offer); remove to hide
 //   image       Unsplash photo id (see src/components/Img.jsx)
 //   src         OR a local photo in /public/images, given without the "-600.webp" ending
 //   badge       optional label on the card, or null
@@ -19,7 +20,8 @@ export const products = [
     name: 'Golden Smile',
     flavour: 'Lotus Biscoff Cheesecake',
     description: 'A creamy cheesecake loaded with irresistible Biscoff flavour.',
-    price: 299,
+    price: 199,
+    mrp: 299,
     badge: 'Bestseller',
     category: 'Indulgent',
     src: '/images/golden-smile-real',
@@ -30,7 +32,8 @@ export const products = [
     name: 'Cookie Smile',
     flavour: 'Oreo Cheesecake',
     description: 'Chocolatey, crunchy and creamy in every bite.',
-    price: 299,
+    price: 199,
+    mrp: 299,
     badge: 'Crowd Pleaser',
     category: 'Indulgent',
     src: '/images/cookie-smile-real',
@@ -41,7 +44,8 @@ export const products = [
     name: 'Blue Moon Smile',
     flavour: 'Blueberry Cheesecake',
     description: 'A dreamy creamy bite with a fruity blueberry topping.',
-    price: 299,
+    price: 199,
+    mrp: 299,
     badge: 'Fresh & Fruity',
     category: 'Fruity',
     src: '/images/blue-moon-smile-real',
@@ -52,7 +56,8 @@ export const products = [
     name: 'Hazel Smile',
     flavour: 'Nutella Cheesecake',
     description: 'Silky cheesecake swirled with rich, chocolatey Nutella hazelnut goodness.',
-    price: 299,
+    price: 199,
+    mrp: 299,
     badge: 'New',
     category: 'Indulgent',
     src: '/images/hazel-smile-real',
@@ -63,7 +68,8 @@ export const products = [
     name: 'Power Smile',
     flavour: 'Dark Chocolate Cheesecake',
     description: 'Our signature special: rich chocolate cheesecake packed with 30 g+ protein in every tub.',
-    price: 369,
+    price: 269,
+    mrp: 369,
     badge: 'Say Cheese Special',
     category: 'Special',
     special: true,

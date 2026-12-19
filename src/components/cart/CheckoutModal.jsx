@@ -79,7 +79,7 @@ function Field({ field, value, error, onChange, onBlur }) {
   )
 }
 
-function OrderSummary({ items, count, subtotal, delivery, total }) {
+function OrderSummary({ items, count, subtotal, delivery, freeDelivery, total }) {
   return (
     <section aria-labelledby="summary-title" className="rounded-[1.6rem] bg-vanilla/70 p-5 ring-1 ring-cocoa/10">
       <h3 id="summary-title" className="font-serif text-xl font-medium">
@@ -110,7 +110,9 @@ function OrderSummary({ items, count, subtotal, delivery, total }) {
         </div>
         <div className="flex justify-between">
           <dt className="text-cocoa/70">Delivery charges</dt>
-          <dd className="font-semibold tabular-nums">{formatPrice(delivery)}</dd>
+          <dd className="font-semibold tabular-nums">
+            {freeDelivery ? <span className="text-honey">FREE</span> : formatPrice(delivery)}
+          </dd>
         </div>
         <div className="flex items-baseline justify-between">
           <dt className="font-semibold">Order total</dt>
@@ -122,7 +124,7 @@ function OrderSummary({ items, count, subtotal, delivery, total }) {
 }
 
 export default function CheckoutModal() {
-  const { items, count, subtotal, delivery, total, isCheckoutOpen, closeCheckout, openCart, customer, setCustomer, clearCart, showToast } =
+  const { items, count, subtotal, delivery, freeDelivery, total, isCheckoutOpen, closeCheckout, openCart, customer, setCustomer, clearCart, showToast } =
     useCart()
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
@@ -283,7 +285,7 @@ export default function CheckoutModal() {
                   </div>
 
                   <div className="flex flex-col gap-5 md:sticky md:top-0 md:self-start">
-                    <OrderSummary items={items} count={count} subtotal={subtotal} delivery={delivery} total={total} />
+                    <OrderSummary items={items} count={count} subtotal={subtotal} delivery={delivery} freeDelivery={freeDelivery} total={total} />
 
                     {!isWhatsappConfigured && import.meta.env.DEV && (
                       <p className="rounded-xl bg-blush px-4 py-3 text-xs text-cocoa">

@@ -10,7 +10,7 @@ const tilts = ['md:-rotate-2', 'md:rotate-1', 'md:-rotate-1', 'md:rotate-2', 'md
 
 export default function Reviews() {
   return (
-    <section id="love-notes" aria-labelledby="reviews-title" className="grain relative -scroll-mt-8 overflow-hidden bg-vanilla pt-10 pb-8 sm:pt-12 sm:pb-20">
+    <section id="love-notes" aria-labelledby="reviews-title" className="grain relative -scroll-mt-8 overflow-hidden bg-vanilla pt-10 pb-10 sm:pt-12 sm:pb-16">
       <Sparkle className="absolute top-20 right-[12%] h-9 w-9 text-butter" />
       <Heart className="absolute bottom-24 left-[6%] hidden h-8 w-8 -rotate-12 text-caramel md:block" filled />
 
@@ -56,10 +56,6 @@ export default function Reviews() {
             </motion.li>
           ))}
         </motion.ul>
-
-        <p className="mt-8 text-center text-xs tracking-wide text-cocoa/50">
-          Sample reviews for illustration — real customer love notes coming soon ♡
-        </p>
       </div>
     </section>
   )
