@@ -10,6 +10,7 @@
 //   src         OR a local photo in /public/images, given without the "-600.webp" ending
 //   badge       optional label on the card, or null
 //   special     true = shown as the wide "Say Cheese Special" card
+//   highlight   optional short claim shown top-right of the photo and beside the name
 //
 // Cards appear in this order. Add a product by copying a block; remove one by deleting it.
 // ─────────────────────────────────────────────────────────────
@@ -67,13 +68,13 @@ export const products = [
     id: 'power-protein',
     name: 'Power Smile',
     flavour: 'Dark Chocolate Cheesecake',
-    description: 'Our signature special: rich chocolate cheesecake packed with 30 g+ protein in every tub.',
+    description: 'Our signature rich dark chocolate cheesecake, packed with protein.',
     price: 269,
     mrp: 369,
     badge: 'Say Cheese Special',
     category: 'Special',
     special: true,
-    tags: ['30 g+ protein', 'Chocolate'],
+    highlight: '30 g+ protein',
     src: '/images/power-smile-real',
     alt: 'Say Cheese dark chocolate cheesecake tub with a thick dark chocolate layer over creamy cheesecake',
   },

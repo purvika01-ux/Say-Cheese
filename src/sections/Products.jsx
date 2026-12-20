@@ -133,13 +133,18 @@ function ProductCard({ product, number, placement = '' }) {
             {product.badge}
           </span>
         )}
+        {product.highlight && (
+          <span className="absolute top-3 right-3 inline-flex items-center rounded-full bg-cocoa px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-butter uppercase shadow-sm sm:top-4 sm:right-4 sm:px-3 sm:text-[0.6rem]">
+            {product.highlight}
+          </span>
+        )}
         <AnimatePresence>
           {inCart > 0 && (
             <motion.span
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.5, opacity: 0 }}
-              className="absolute top-4 right-4 rounded-full bg-ivory/95 px-3 py-1.5 text-xs font-semibold shadow-sm backdrop-blur"
+              className={`absolute right-4 ${product.highlight ? 'bottom-4' : 'top-4'} rounded-full bg-ivory/95 px-3 py-1.5 text-xs font-semibold shadow-sm backdrop-blur`}
             >
               {inCart} in cart ♡
             </motion.span>
@@ -154,21 +159,16 @@ function ProductCard({ product, number, placement = '' }) {
           <span className="h-px flex-1 bg-caramel/40" aria-hidden="true" />
           <span>{product.category}</span>
         </div>
-        <h3 className="mt-3 font-serif text-[1.6rem] leading-tight font-medium">{product.name}</h3>
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <h3 className="min-w-0 font-serif text-[1.6rem] leading-tight font-medium">{product.name}</h3>
+          {product.highlight && (
+            <span className="shrink-0 rounded-full border border-caramel/60 px-2.5 py-1 text-[0.62rem] font-bold tracking-[0.12em] whitespace-nowrap text-honey uppercase">
+              {product.highlight}
+            </span>
+          )}
+        </div>
         {product.flavour && <p className="mt-1 font-script text-lg text-honey">{product.flavour}</p>}
         <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cocoa/70">{product.description}</p>
-        {product.tags && (
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {product.tags.map((t) => (
-              <li
-                key={t}
-                className="rounded-full border border-caramel/60 px-3 py-1 text-[0.68rem] font-bold tracking-[0.14em] text-honey uppercase"
-              >
-                {t}
-              </li>
-            ))}
-          </ul>
-        )}
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
           <Price product={product} />
           <AddToCartButton product={product} />
@@ -195,52 +195,56 @@ export default function Products() {
           subtitle="Meet your new favourite obsession."
         />
 
-        {/* launch offer */}
-        {hasLaunchOffer && (
-          <Reveal delay={0.05} className="mt-8 flex justify-center">
-            <p className="relative inline-flex flex-col items-center gap-1 rounded-[1.4rem] bg-cocoa px-6 py-3.5 text-center text-cream shadow-[var(--shadow-soft)] md:flex-row md:gap-3 md:rounded-full md:py-3">
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.7rem] font-bold tracking-[0.2em] text-butter uppercase">
-                <Sparkle className="h-3 w-3 text-caramel" /> Launch offer <Sparkle className="h-3 w-3 text-caramel" />
-              </span>
-              <span className="hidden h-4 w-px bg-cream/25 md:block" aria-hidden="true" />
-              <span className="text-sm">
-                <strong className="font-semibold text-butter">₹100 off on every tub</strong> — special prices to celebrate our launch ♡
-              </span>
-            </p>
-          </Reveal>
-        )}
+        {/* launch offer + category filter share one column, so the offer card is exactly as wide as the filter */}
+        <div className={`${hasLaunchOffer ? 'mt-8' : 'mt-10'} flex justify-center`}>
+          <div className="inline-grid">
+            {hasLaunchOffer && (
+              // w-0 + min-w-full: the card adds no width of its own and stretches to the filter's width
+              <Reveal delay={0.05} className="w-0 min-w-full">
+                <p className="flex w-full flex-col items-center gap-1 rounded-[1.4rem] bg-cocoa px-6 py-3.5 text-center text-cream shadow-[var(--shadow-soft)]">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.8rem] font-bold tracking-[0.2em] text-butter uppercase">
+                    <Sparkle className="h-3.5 w-3.5 text-caramel" /> Launch offer <Sparkle className="h-3.5 w-3.5 text-caramel" />
+                  </span>
+                  <span className="text-sm">
+                    <strong className="font-semibold text-butter">₹100 off on every tub ♡</strong>
+                  </span>
+                </p>
+              </Reveal>
+            )}
 
-        {/* category filter */}
-        <Reveal delay={0.1} className={`${hasLaunchOffer ? 'mt-6' : 'mt-10'} flex justify-center`}>
-          <LayoutGroup id="filters">
-            <div
-              role="group"
-              aria-label="Filter cheesecakes by category"
-              className="flex flex-wrap justify-center gap-1 rounded-full bg-vanilla p-1.5 ring-1 ring-cocoa/10"
-            >
-              {categories.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-pressed={active === c}
-                  onClick={() => setActive(c)}
-                  className={`relative min-h-10 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5 ${
-                    active === c ? 'text-cream' : 'text-cocoa/75 hover:text-cocoa'
-                  }`}
+            {/* category filter */}
+            <Reveal delay={0.1} className={`${hasLaunchOffer ? 'mt-6' : ''} flex justify-center`}>
+              <LayoutGroup id="filters">
+                <div
+                  role="group"
+                  aria-label="Filter cheesecakes by category"
+                  className="flex flex-wrap justify-center gap-1 rounded-full bg-vanilla p-1.5 ring-1 ring-cocoa/10"
                 >
-                  {active === c && (
-                    <motion.span
-                      layoutId="filter-pill"
-                      className="absolute inset-0 rounded-full bg-cocoa"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative">{c}</span>
-                </button>
-              ))}
-            </div>
-          </LayoutGroup>
-        </Reveal>
+                  {categories.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      aria-pressed={active === c}
+                      onClick={() => setActive(c)}
+                      className={`relative min-h-10 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5 ${
+                        active === c ? 'text-cream' : 'text-cocoa/75 hover:text-cocoa'
+                      }`}
+                    >
+                      {active === c && (
+                        <motion.span
+                          layoutId="filter-pill"
+                          className="absolute inset-0 rounded-full bg-cocoa"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative">{c}</span>
+                    </button>
+                  ))}
+                </div>
+              </LayoutGroup>
+            </Reveal>
+          </div>
+        </div>
 
         <motion.div layout className="mt-10 grid gap-7 sm:auto-rows-fr sm:grid-cols-4 lg:grid-cols-6 lg:gap-8">
           <AnimatePresence mode="popLayout">
