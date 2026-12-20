@@ -204,7 +204,7 @@ export default function Products() {
               </span>
               <span className="hidden h-4 w-px bg-cream/25 md:block" aria-hidden="true" />
               <span className="text-sm">
-                <strong className="font-semibold text-butter">₹100 off every tub</strong> — special prices to celebrate our launch ♡
+                <strong className="font-semibold text-butter">₹100 off on every tub</strong> — special prices to celebrate our launch ♡
               </span>
             </p>
           </Reveal>
