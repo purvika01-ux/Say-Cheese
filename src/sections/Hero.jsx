@@ -138,12 +138,12 @@ export default function Hero() {
             <motion.div style={{ y: imgY }} className="absolute inset-x-0 -top-20 bottom-0 sm:-inset-y-12">
               {/* Real Say Cheese photo (new shoot), files in /public/images */}
               <img
-                src="/images/hero-real-900.webp"
-                srcSet="/images/hero-real-900.webp 900w, /images/hero-real-1300.webp 1300w"
+                src="/images/hero-nutella-v2-900.webp"
+                srcSet="/images/hero-nutella-v2-900.webp 900w, /images/hero-nutella-v2-1086.webp 1086w"
                 sizes="(min-width: 1024px) 420px, 80vw"
                 alt="Say Cheese Nutella cheesecake tub topped with hazelnuts, showing its creamy layers and biscuit base"
                 width={900}
-                height={1305}
+                height={1200}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
@@ -175,7 +175,7 @@ export default function Hero() {
             transition={{ duration: 0.8, ease, delay: 1.1 }}
             className="absolute -top-4 -right-3 sm:-right-8"
           >
-            <SpinBadge text="say cheese • made with love • fresh daily • " className="h-24 w-24 bg-cocoa text-cream sm:h-28 sm:w-28">
+            <SpinBadge text="say cheese • freshly made with love • " className="h-24 w-24 bg-cocoa text-cream sm:h-28 sm:w-28">
               <Heart className="h-7 w-7 text-strawberry" filled />
             </SpinBadge>
           </motion.div>

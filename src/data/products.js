@@ -25,7 +25,7 @@ export const products = [
     mrp: 299,
     badge: 'Bestseller',
     category: 'Indulgent',
-    src: '/images/golden-smile-real',
+    src: '/images/golden-smile-v2',
     alt: 'Say Cheese Lotus Biscoff cheesecake tub: biscuit base, creamy layer, Biscoff spread and a Biscoff biscuit on top',
   },
   {
@@ -37,7 +37,7 @@ export const products = [
     mrp: 299,
     badge: 'Crowd Pleaser',
     category: 'Indulgent',
-    src: '/images/cookie-smile-real',
+    src: '/images/cookie-smile-v2',
     alt: 'Say Cheese Oreo cheesecake tub with a chocolate Oreo layer and a whole Oreo cookie on top',
   },
   {
@@ -49,7 +49,7 @@ export const products = [
     mrp: 299,
     badge: 'Fresh & Fruity',
     category: 'Fruity',
-    src: '/images/blue-moon-smile-real',
+    src: '/images/blue-moon-smile-v2',
     alt: 'Say Cheese blueberry cheesecake tub with glossy blueberry compote over a creamy cheesecake layer',
   },
   {
@@ -61,7 +61,7 @@ export const products = [
     mrp: 299,
     badge: 'New',
     category: 'Indulgent',
-    src: '/images/hazel-smile-real',
+    src: '/images/hazel-smile-v2',
     alt: 'Say Cheese Nutella cheesecake tub with a glossy Nutella layer and chopped hazelnuts on top',
   },
   {
@@ -75,7 +75,7 @@ export const products = [
     category: 'Special',
     special: true,
     highlight: '30 g+ protein',
-    src: '/images/power-smile-real',
+    src: '/images/power-smile-v2',
     alt: 'Say Cheese dark chocolate cheesecake tub with a thick dark chocolate layer over creamy cheesecake',
   },
 ]

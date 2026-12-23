@@ -71,7 +71,7 @@ export default function CallToAction() {
               className="absolute inset-4 overflow-hidden rounded-full border-[6px] border-cream shadow-[var(--shadow-lift)]"
             >
               <Img
-                src="/images/oreo-new-square"
+                src="/images/cookie-smile-v2-square"
                 alt="Say Cheese Oreo cheesecake tub topped with Oreo crumbs and a whole Oreo"
                 sizes="(min-width: 640px) 384px, 288px"
                 className="h-full w-full object-cover"

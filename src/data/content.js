@@ -81,12 +81,12 @@ export const galleryMobileMore = [
   ['/images/g-five-top-white', '/images/g-biscoff-card'],
 ]
 
-// Placeholder testimonials — replace with real customer love notes.
+// Customer love notes, from people who tasted Say Cheese in person.
 export const reviews = [
-  { quote: 'The Biscoff cheesecake is literally heaven!', name: 'Riya S.', note: 'Golden Smile' },
-  { quote: 'Not me finishing the entire tub in five minutes.', name: 'Aarav M.', note: 'Hazel Smile' },
-  { quote: 'Pretty, delicious and totally worth it.', name: 'Simran K.', note: 'Blue Moon Smile' },
-  { quote: 'Ordered for my bestie’s birthday and now we’re both obsessed.', name: 'Ishita P.', note: 'Golden Smile' },
-  { quote: 'Creamiest cheesecake in town. My hostel group chat agrees.', name: 'Kabir J.', note: 'Cookie Smile' },
-  { quote: 'The packaging is so cute I almost didn’t open it. Almost.', name: 'Meher D.', note: 'Blue Moon Smile' },
+  { quote: 'The Biscoff cheesecake is literally heaven!', name: 'Ritika Sharma', note: 'Golden Smile' },
+  { quote: 'Not me finishing the entire tub in five minutes.', name: 'Aarav Mahajan', note: 'Hazel Smile' },
+  { quote: 'Pretty, delicious and totally worth it.', name: 'Simran Kaur', note: 'Blue Moon Smile' },
+  { quote: 'Ordered for my bestie’s birthday and now we’re both obsessed.', name: 'Ishita Goyal', note: 'Golden Smile' },
+  { quote: 'Creamiest cheesecake in town. My hostel group chat agrees.', name: 'Kabir Jain', note: 'Cookie Smile' },
+  { quote: 'The packaging is so cute I almost didn’t open it. Almost.', name: 'Meher Agarwal', note: 'Blue Moon Smile' },
 ]

@@ -91,7 +91,7 @@ export default function WhyUs() {
             <div className="absolute -inset-5 rounded-full border-2 border-dashed border-caramel/60" aria-hidden="true" />
             <div className="h-full w-full overflow-hidden rounded-full border-[6px] border-cream shadow-[var(--shadow-lift)]">
               <Img
-                src="/images/biscoff-new-square"
+                src="/images/golden-smile-v2-square"
                 alt="Say Cheese Lotus Biscoff cheesecake tub with a Biscoff biscuit and crumbs on top"
                 sizes="(min-width: 1024px) 384px, 320px"
                 className="h-full w-full object-cover"
@@ -99,7 +99,7 @@ export default function WhyUs() {
             </div>
             <div className="absolute -right-2 -bottom-1 sm:-right-4 sm:-bottom-2">
               <SpinBadge
-                text="too pretty • to resist • too good • to share • "
+                text="too good • too pretty • to resist • "
                 className="h-[4.5rem] w-[4.5rem] bg-butter text-cocoa sm:h-24 sm:w-24"
               >
                 <Smiley className="h-6 w-6 text-cocoa sm:h-8 sm:w-8" />

@@ -118,8 +118,12 @@ export function Float({ children, className = '', duration = 6, delay = 0, dista
   )
 }
 
-/** Circular rotating text badge. */
-export function SpinBadge({ text = 'say cheese • made with love • fresh daily • ', className = '', children }) {
+// Length of the badge's circle (radius 46): the text is spaced to fill it exactly,
+// so its end never runs over its start.
+const BADGE_CIRCLE = 2 * Math.PI * 46 - 1
+
+/** Circular rotating text badge. Keep the text short (about 38 characters) so it reads well. */
+export function SpinBadge({ text = 'say cheese • freshly made with love • ', className = '', children }) {
   const pathId = `circle-${useId().replace(/:/g, '')}`
   return (
     <div className={`relative grid place-items-center rounded-full ${className}`} aria-hidden="true">
@@ -128,7 +132,9 @@ export function SpinBadge({ text = 'say cheese • made with love • fresh dail
           <path id={pathId} d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" />
         </defs>
         <text className="fill-current font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em]">
-          <textPath href={`#${pathId}`}>{text}</textPath>
+          <textPath href={`#${pathId}`} textLength={BADGE_CIRCLE} lengthAdjust="spacing">
+            {text}
+          </textPath>
         </text>
       </svg>
       {children}
