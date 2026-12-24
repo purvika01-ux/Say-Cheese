@@ -4,7 +4,7 @@ import { Lock, Minus, Plus, ShoppingBag, Truck, X } from 'lucide-react'
 import { useCart } from '../../context/cart'
 import useOverlay from '../../hooks/useOverlay'
 import { products, productById } from '../../data/products'
-import { picksNeeded } from '../../data/combos'
+import { mrpOf, picksNeeded } from '../../data/combos'
 import { formatPrice } from '../../lib/order'
 import { ease } from '../motion'
 import Img from '../Img'
@@ -22,8 +22,7 @@ function Builder({ combo, onClose }) {
   const full = picked === needed
   const picks = Object.entries(counts).flatMap(([id, n]) => Array(n).fill(id))
   const worth =
-    combo.included.reduce((sum, id) => sum + productById[id].price, 0) +
-    picks.reduce((sum, id) => sum + productById[id].price, 0)
+    combo.included.reduce((sum, id) => sum + mrpOf(id), 0) + picks.reduce((sum, id) => sum + mrpOf(id), 0)
 
   const change = (id, d) =>
     setCounts((c) => {
@@ -45,7 +44,7 @@ function Builder({ combo, onClose }) {
         <div className="min-w-0">
           <p className="font-script text-xl leading-none text-honey">build your box</p>
           <h2 id="combo-title" className="mt-1 font-serif text-2xl font-medium">
-            {combo.name} · {formatPrice(combo.price)}
+            {combo.name} · <Amount value={combo.price} className="font-bold tracking-tight text-cocoa" />
           </h2>
         </div>
         <button

@@ -43,10 +43,13 @@ export const comboById = Object.fromEntries(combos.map((c) => [c.id, c]))
 /** How many tubs the customer chooses themselves. */
 export const picksNeeded = (combo) => combo.size - combo.included.length
 
-/** What the box would cost if every tub were bought on its own (cheapest picks). */
+/** A tub's original price (MRP, before any launch offer), used for a box's "worth". */
+export const mrpOf = (id) => productById[id].mrp ?? productById[id].price
+
+/** What the box's tubs cost at their original MRP (cheapest picks). */
 export function comboWorthFrom(combo) {
-  const cheapest = Math.min(...products.map((p) => p.price))
-  return combo.included.reduce((sum, id) => sum + productById[id].price, 0) + picksNeeded(combo) * cheapest
+  const cheapest = Math.min(...products.map((p) => mrpOf(p.id)))
+  return combo.included.reduce((sum, id) => sum + mrpOf(id), 0) + picksNeeded(combo) * cheapest
 }
 
 /** True when `picks` is a valid, complete choice for this combo. */
@@ -79,7 +82,7 @@ export function comboProduct(comboId, picks) {
     flavour: counts.map(({ product, n }) => `${product.name}${n > 1 ? ` ×${n}` : ''}`).join(', '),
     contents: counts.map(({ product, n }) => `${n} × ${product.name} (${product.flavour})`),
     price: combo.price,
-    worth: tubs.reduce((sum, id) => sum + productById[id].price, 0),
+    worth: tubs.reduce((sum, id) => sum + mrpOf(id), 0),
     src: combo.photos[0],
     alt: combo.alt,
   }
