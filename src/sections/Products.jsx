@@ -208,6 +208,7 @@ export default function Products() {
                   <span className="text-sm">
                     <strong className="font-semibold text-butter">₹100 off on every tub ♡</strong>
                   </span>
+                  <span className="text-sm text-cream/85">Only on 24th &amp; 25th December</span>
                 </p>
               </Reveal>
             )}

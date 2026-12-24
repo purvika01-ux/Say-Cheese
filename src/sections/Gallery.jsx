@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'motion/react'
-import { ChevronDown, Heart as HeartIcon } from 'lucide-react'
+import { Heart as HeartIcon } from 'lucide-react'
 import Img from '../components/Img'
 import SectionHeading from '../components/SectionHeading'
 import Button from '../components/Button'
@@ -50,10 +50,10 @@ const bySrc = Object.fromEntries(gallery.map((g) => [g.src, g]))
 const mobileOrder = galleryMobileOrder.map((src) => bySrc[src]).filter(Boolean)
 const webItems = gallery.filter((g) => g.web !== false)
 // phones: first photos strictly left, right, left, right… (list order = reading order),
-// then the "View more" photos in the fixed left / right columns from content.js
+// then the last photos in the fixed left / right columns from content.js
 const phoneFirst = mobileOrder.slice(0, galleryMobileVisible)
-const phoneCollapsed = [phoneFirst.filter((_, i) => i % 2 === 0), phoneFirst.filter((_, i) => i % 2 === 1)]
-const phoneExpanded = phoneCollapsed.map((col, c) => [
+const phoneTwoCols = [phoneFirst.filter((_, i) => i % 2 === 0), phoneFirst.filter((_, i) => i % 2 === 1)]
+const phoneColumns = phoneTwoCols.map((col, c) => [
   ...col,
   ...(galleryMobileMore[c] ?? []).map((src) => bySrc[src]).filter(Boolean),
 ])
@@ -65,24 +65,12 @@ const fixedColumns = Object.fromEntries(
 export default function Gallery() {
   const cols = useColumns()
   const isPhone = cols === 2
-  const [expanded, setExpanded] = useState(false)
   const [tapped, setTapped] = useState(null) // touch screens: photo whose caption is showing
-  // where the page was when "View more" was tapped, so "View less" can return to exactly that view
-  const savedScroll = useRef(null)
-  const restoreScroll = useRef(false)
-
-  useLayoutEffect(() => {
-    if (!expanded && restoreScroll.current && savedScroll.current != null) {
-      window.scrollTo({ top: savedScroll.current, behavior: 'instant' })
-    }
-    restoreScroll.current = false
-  }, [expanded])
 
   const columns = useMemo(
-    () => (isPhone ? (expanded ? phoneExpanded : phoneCollapsed) : fixedColumns[cols] || toColumns(webItems, cols)),
-    [isPhone, expanded, cols],
+    () => (isPhone ? phoneColumns : fixedColumns[cols] || toColumns(webItems, cols)),
+    [isPhone, cols],
   )
-  const hasMore = isPhone && mobileOrder.length > galleryMobileVisible
 
   return (
     <section id="gallery" aria-labelledby="gallery-title" className="relative bg-cream pt-8 pb-6 sm:pt-10 sm:pb-8">
@@ -147,31 +135,7 @@ export default function Gallery() {
           ))}
         </div>
 
-        {hasMore && (
-          <div className="mt-6 flex justify-center">
-            <Button
-              variant="outline"
-              size="md"
-              className="!py-3 !pr-5 !pl-6"
-              aria-expanded={expanded}
-              onClick={() => {
-                if (expanded) restoreScroll.current = true
-                else savedScroll.current = window.scrollY
-                setExpanded((e) => !e)
-              }}
-            >
-              <span className="inline-flex items-center gap-2">
-                {expanded ? 'View less' : 'View more'}
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </span>
-            </Button>
-          </div>
-        )}
-
-        <Reveal className="mt-10 flex flex-col items-center gap-4 text-center">
+        <Reveal className="mt-8 flex flex-col items-center gap-3 text-center sm:mt-10 sm:gap-4">
           <Button href={site.instagramUrl} size="lg" icon={InstagramIcon}>
             Follow Our Sweet Journey
           </Button>
