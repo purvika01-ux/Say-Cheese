@@ -22,17 +22,19 @@ export function validateCustomer({ name = '', phone = '', address = '' }) {
 
 /**
  * Sums a list of { product, qty } lines, plus the flat delivery charge (once per order).
- * Delivery is free once the subtotal reaches site.freeDeliveryFrom.
+ * `count` is tubs, so a combo box counts as all the tubs in it.
+ * Delivery is free once the subtotal reaches site.freeDeliveryFrom, or when the order has a combo box.
  */
 export function cartTotals(items) {
   const { count, subtotal } = items.reduce(
     (acc, { product, qty }) => ({
-      count: acc.count + qty,
+      count: acc.count + qty * (product.tubs ?? 1),
       subtotal: acc.subtotal + product.price * qty,
     }),
     { count: 0, subtotal: 0 },
   )
-  const freeDelivery = count > 0 && subtotal >= site.freeDeliveryFrom
+  const hasCombo = items.some(({ product }) => product.combo)
+  const freeDelivery = count > 0 && (hasCombo || subtotal >= site.freeDeliveryFrom)
   const delivery = count > 0 && !freeDelivery ? site.deliveryCharge : 0
   const toFreeDelivery = count > 0 && !freeDelivery ? site.freeDeliveryFrom - subtotal : 0
   return { count, subtotal, delivery, freeDelivery, toFreeDelivery, total: subtotal + delivery }
@@ -60,6 +62,17 @@ export function buildOrderMessage(items, customer) {
   ]
 
   items.forEach(({ product, qty }, i) => {
+    if (product.combo) {
+      lines.push(
+        `${i + 1}. ${product.name} (combo of ${product.tubs} tubs)`,
+        ...product.contents.map((c) => `   • ${c}`),
+        `Quantity: ${qty}`,
+        `Price: ${formatPrice(product.price)} each (worth ${formatPrice(product.worth)} separately)`,
+        `Subtotal: ${formatPrice(product.price * qty)}`,
+        '',
+      )
+      return
+    }
     lines.push(
       `${i + 1}. ${product.name}${product.flavour ? ` (${product.flavour})` : ''}`,
       `Quantity: ${qty}`,
@@ -70,7 +83,7 @@ export function buildOrderMessage(items, customer) {
   })
 
   lines.push(
-    `Total Items: ${count}`,
+    `Total Tubs: ${count}`,
     `Items Total: ${formatPrice(subtotal)}`,
     `Delivery Charges: ${freeDelivery ? 'FREE' : formatPrice(delivery)}`,
     `*TOTAL AMOUNT: ${formatPrice(total)}*`,

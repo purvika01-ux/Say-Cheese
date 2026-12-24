@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
-import { Check, ShoppingBag } from 'lucide-react'
+import { Check, Lock, ShoppingBag, Truck } from 'lucide-react'
 import Img from '../components/Img'
 import Amount from '../components/Amount'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import { ease } from '../components/motion'
 import { Heart, Sparkle } from '../components/Doodles'
-import { products } from '../data/products'
+import { productById, products } from '../data/products'
+import { combos, comboWorthFrom, picksNeeded } from '../data/combos'
+import ComboBuilder from '../components/cart/ComboBuilder'
 import { useCart } from '../context/cart'
 
-const categories = ['All', ...new Set(products.map((p) => p.category))]
+const categories = ['All', ...new Set(products.map((p) => p.category)), ...(combos.length ? ['Combos'] : [])]
 const hasLaunchOffer = products.some((p) => p.mrp && p.mrp > p.price)
 
 // Cards sit on a 4-column (tablet) / 6-column (desktop) grid, two columns each,
@@ -178,9 +180,84 @@ function ProductCard({ product, number, placement = '' }) {
   )
 }
 
+function ComboCard({ combo, onBuild }) {
+  const worth = comboWorthFrom(combo)
+  const needed = picksNeeded(combo)
+  const included = combo.included.map((id) => productById[id].name).join(' + ')
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, margin: '0px 0px -60px 0px' }}
+      transition={{ duration: 0.7, ease }}
+      className="group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-2 ring-caramel/50 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]"
+    >
+      {/* image: one photo, or several side by side */}
+      <div className="relative flex aspect-[20/17] gap-1 overflow-hidden rounded-[1.6rem] bg-vanilla">
+        {combo.photos.map((src, i) => (
+          <Img
+            key={src}
+            src={src}
+            alt={i === 0 ? combo.alt : ''}
+            sizes={`(min-width: 1024px) ${Math.round(560 / combo.photos.length)}px, ${Math.round(92 / combo.photos.length)}vw`}
+            className="h-full min-w-0 flex-1 object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110"
+          />
+        ))}
+        <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-caramel px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-cocoa-deep uppercase shadow-sm sm:top-4 sm:left-4 sm:px-3 sm:text-[0.6rem]">
+          <Sparkle className="h-2.5 w-2.5 text-cocoa-deep" />
+          {combo.badge}
+        </span>
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-cocoa px-2.5 py-1 text-[0.58rem] font-bold tracking-[0.12em] text-butter uppercase shadow-sm sm:top-4 sm:right-4 sm:px-3 sm:text-[0.6rem]">
+          <Truck className="h-3 w-3" aria-hidden="true" /> Free delivery
+        </span>
+      </div>
+
+      {/* text */}
+      <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+        <h3 className="font-serif text-[1.6rem] leading-tight font-medium">{combo.name}</h3>
+        <p className="mt-1 font-script text-lg text-honey">
+          {combo.size} tubs · {included} + any {needed}
+        </p>
+        <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cocoa/70">{combo.description}</p>
+        <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa/60">
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {included} is always in the box
+        </p>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
+          <p className="leading-none">
+            <span className="sr-only">{`Box price ₹${combo.price}, worth ₹${worth} or more`}</span>
+            <span aria-hidden="true" className="flex items-baseline gap-2">
+              <Amount value={combo.price} className="text-[1.75rem] font-bold tracking-tight text-cocoa" />
+              {worth > combo.price && (
+                <s className="font-sans text-lg font-medium text-neutral-400 tabular-nums decoration-neutral-400 decoration-[1.5px]">
+                  ₹{Number(worth).toLocaleString('en-IN')}
+                </s>
+              )}
+            </span>
+            {worth > combo.price && (
+              <span aria-hidden="true" className="mt-2 block whitespace-nowrap text-[0.66rem] font-bold tracking-[0.12em] text-honey uppercase">
+                Save ₹{worth - combo.price}+
+              </span>
+            )}
+          </p>
+          <motion.button
+            type="button"
+            onClick={() => onBuild(combo)}
+            whileTap={{ scale: 0.93 }}
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cocoa px-5 text-sm font-semibold text-cream transition-colors duration-300 hover:bg-cocoa-deep"
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Build your box
+          </motion.button>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 export default function Products() {
   const [active, setActive] = useState('All')
+  const [building, setBuilding] = useState(null) // combo whose "build your box" window is open
   const shown = active === 'All' ? products : products.filter((p) => p.category === active)
+  const showCombos = combos.length > 0 && (active === 'All' || active === 'Combos')
 
   return (
     <section id="cheesecakes" aria-labelledby="cheesecakes-title" className="relative -scroll-mt-10 pt-16 pb-6 sm:pt-20 sm:pb-8">
@@ -219,7 +296,7 @@ export default function Products() {
                 <div
                   role="group"
                   aria-label="Filter cheesecakes by category"
-                  className="flex flex-wrap justify-center gap-1 rounded-full bg-vanilla p-1.5 ring-1 ring-cocoa/10"
+                  className="flex flex-wrap justify-center gap-0.5 rounded-full bg-vanilla p-1.5 ring-1 ring-cocoa/10 sm:gap-1"
                 >
                   {categories.map((c) => (
                     <button
@@ -227,7 +304,7 @@ export default function Products() {
                       type="button"
                       aria-pressed={active === c}
                       onClick={() => setActive(c)}
-                      className={`relative min-h-10 rounded-full px-4 text-sm font-semibold transition-colors sm:px-5 ${
+                      className={`relative min-h-10 rounded-full px-2 text-[0.8rem] font-semibold whitespace-nowrap transition-colors min-[400px]:px-3.5 sm:px-5 sm:text-sm ${
                         active === c ? 'text-cream' : 'text-cocoa/75 hover:text-cocoa'
                       }`}
                     >
@@ -259,6 +336,25 @@ export default function Products() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {showCombos && (
+          <div className={active === 'Combos' ? '' : 'mt-16 sm:mt-20'}>
+            {active === 'All' && (
+              <Reveal className="text-center">
+                <p className="font-script text-2xl text-honey">smile boxes</p>
+                <h3 className="mt-1 font-serif text-3xl font-medium sm:text-4xl">Bigger box, bigger smile.</h3>
+                <p className="mt-2 text-cocoa/70">Pick your favourites, save more, and get free delivery.</p>
+              </Reveal>
+            )}
+            <div className={`${active === 'All' ? 'mt-8' : ''} mx-auto grid max-w-4xl gap-7 sm:grid-cols-2 lg:gap-8`}>
+              {combos.map((c) => (
+                <ComboCard key={c.id} combo={c} onBuild={setBuilding} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <ComboBuilder combo={building} onClose={() => setBuilding(null)} />
 
         <Reveal className="mt-10 text-center">
           <p className="font-script text-2xl text-cocoa/80">

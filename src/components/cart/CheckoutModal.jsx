@@ -102,7 +102,7 @@ function OrderSummary({ items, count, subtotal, delivery, freeDelivery, total })
       </ul>
       <dl className="mt-4 space-y-1.5 border-t border-dashed border-cocoa/20 pt-4 text-sm">
         <div className="flex justify-between">
-          <dt className="text-cocoa/70">Total items</dt>
+          <dt className="text-cocoa/70">Total tubs</dt>
           <dd className="font-semibold tabular-nums">{count}</dd>
         </div>
         <div className="flex justify-between">

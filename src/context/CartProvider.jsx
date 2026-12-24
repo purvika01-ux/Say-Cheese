@@ -1,18 +1,25 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { CartContext } from './cart'
 import { productById } from '../data/products'
+import { comboKey, comboProduct } from '../data/combos'
 import { cartTotals } from '../lib/order'
 
 const STORAGE_KEY = 'saycheese-cart-v1'
 const MAX_QTY = 20
 
-// Only { id, qty } is stored — names and prices always come from products.js,
-// so a price change or a removed product can never leave a stale cart behind.
+// Only { id, qty } (plus { combo, picks } for a combo box) is stored — names and prices always
+// come from products.js / combos.js, so a price change or a removed product can never leave a stale cart behind.
+const resolve = (l) => (l.combo ? comboProduct(l.combo, l.picks) : productById[l.id])
+
 function sanitize(lines) {
   if (!Array.isArray(lines)) return []
   return lines
-    .filter((l) => l && productById[l.id] && Number.isInteger(l.qty) && l.qty > 0)
-    .map((l) => ({ id: l.id, qty: Math.min(l.qty, MAX_QTY) }))
+    .filter((l) => l && resolve(l) && Number.isInteger(l.qty) && l.qty > 0)
+    .map((l) =>
+      l.combo
+        ? { id: comboKey(l.combo, l.picks), combo: l.combo, picks: [...l.picks].sort(), qty: Math.min(l.qty, MAX_QTY) }
+        : { id: l.id, qty: Math.min(l.qty, MAX_QTY) },
+    )
 }
 
 function loadCart() {
@@ -29,7 +36,7 @@ function reducer(lines, action) {
       const existing = lines.find((l) => l.id === action.id)
       if (existing)
         return lines.map((l) => (l.id === action.id ? { ...l, qty: Math.min(l.qty + action.qty, MAX_QTY) } : l))
-      return [...lines, { id: action.id, qty: Math.min(action.qty, MAX_QTY) }]
+      return [...lines, { ...action.extra, id: action.id, qty: Math.min(action.qty, MAX_QTY) }]
     }
     case 'setQty':
       return lines.map((l) => (l.id === action.id ? { ...l, qty: Math.max(1, Math.min(action.qty, MAX_QTY)) } : l))
@@ -95,8 +102,19 @@ export default function CartProvider({ children }) {
     [showToast],
   )
 
+  // a combo box with the customer's picks; the same box with the same picks adds to the same line
+  const addCombo = useCallback(
+    (comboId, picks) => {
+      const product = comboProduct(comboId, picks)
+      if (!product) return
+      dispatch({ type: 'add', id: product.id, qty: 1, extra: { combo: comboId, picks: product.picks } })
+      showToast({ message: 'Box added to your sweet cart ♡', product })
+    },
+    [showToast],
+  )
+
   const value = useMemo(() => {
-    const items = lines.map((l) => ({ product: productById[l.id], qty: l.qty }))
+    const items = lines.map((l) => ({ product: resolve(l), qty: l.qty }))
     const { count, subtotal, delivery, freeDelivery, toFreeDelivery, total } = cartTotals(items)
     return {
       items,
@@ -109,6 +127,7 @@ export default function CartProvider({ children }) {
       maxQty: MAX_QTY,
       qtyOf: (id) => lines.find((l) => l.id === id)?.qty ?? 0,
       addItem,
+      addCombo,
       setQty: (id, qty) => dispatch({ type: 'setQty', id, qty }),
       increment: (id) => dispatch({ type: 'add', id, qty: 1 }),
       decrement: (id) => {
@@ -137,7 +156,7 @@ export default function CartProvider({ children }) {
       showToast,
       dismissToast: () => setToast(null),
     }
-  }, [lines, addItem, isCartOpen, isCheckoutOpen, customer, toast, showToast])
+  }, [lines, addItem, addCombo, isCartOpen, isCheckoutOpen, customer, toast, showToast])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

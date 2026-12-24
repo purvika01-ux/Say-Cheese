@@ -28,7 +28,7 @@ export default function MobileCartBar() {
             </span>
             <span className="flex-1 leading-tight">
               <span className="block text-sm text-cream/75">
-                {count} item{count === 1 ? '' : 's'} in your cart
+                {count} tub{count === 1 ? '' : 's'} in your cart
               </span>
               <Amount value={subtotal} className="text-lg font-bold" />
             </span>

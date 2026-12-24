@@ -144,7 +144,7 @@ export default function CartDrawer() {
                   <dl className="space-y-1.5 text-sm">
                     <div className="flex justify-between">
                       <dt className="text-cocoa/70">
-                        Subtotal · {count} item{count === 1 ? '' : 's'}
+                        Subtotal · {count} tub{count === 1 ? '' : 's'}
                       </dt>
                       <dd className="font-semibold tabular-nums">{formatPrice(subtotal)}</dd>
                     </div>

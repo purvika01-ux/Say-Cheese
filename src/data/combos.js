@@ -1,0 +1,86 @@
+// ─────────────────────────────────────────────────────────────
+// COMBOS ("Smile Boxes") — fixed-price boxes the customer fills themselves.
+//
+//   id         unique, never change once customers have it in their cart
+//   size       how many tubs are in the box
+//   price      the box price in ₹
+//   included   product ids that are always in the box (the customer can't remove them)
+//   badge      label on the card
+//   photos     local photos for the card: one photo, or several shown side by side
+//
+// The customer picks the rest (size − included) from any product in products.js,
+// the same flavour more than once included. Every combo order gets free delivery.
+// ─────────────────────────────────────────────────────────────
+import { productById, products } from './products'
+
+export const combos = [
+  {
+    id: 'smile-trio',
+    name: 'Smile Trio',
+    size: 3,
+    price: 599,
+    included: ['power-protein'],
+    badge: 'Combo of 3',
+    description: 'Our protein-packed Power Smile, plus any 2 tubs you love.',
+    photos: ['/images/smile-trio'],
+    alt: 'Three Say Cheese cheesecake tubs together: Oreo, blueberry and Biscoff',
+  },
+  {
+    id: 'high-five-box',
+    name: 'High Five Box',
+    size: 5,
+    price: 999,
+    included: ['power-protein'],
+    badge: 'Combo of 5',
+    description: 'Our protein-packed Power Smile, plus any 4 tubs you love. Made for sharing.',
+    photos: ['/images/high-five-box'],
+    alt: 'Five Say Cheese cheesecake tubs together: Biscoff, Oreo, Nutella, blueberry and dark chocolate',
+  },
+]
+
+export const comboById = Object.fromEntries(combos.map((c) => [c.id, c]))
+
+/** How many tubs the customer chooses themselves. */
+export const picksNeeded = (combo) => combo.size - combo.included.length
+
+/** What the box would cost if every tub were bought on its own (cheapest picks). */
+export function comboWorthFrom(combo) {
+  const cheapest = Math.min(...products.map((p) => p.price))
+  return combo.included.reduce((sum, id) => sum + productById[id].price, 0) + picksNeeded(combo) * cheapest
+}
+
+/** True when `picks` is a valid, complete choice for this combo. */
+export function validPicks(combo, picks) {
+  return Array.isArray(picks) && picks.length === picksNeeded(combo) && picks.every((id) => productById[id])
+}
+
+/** Cart key for a combo with these picks: same box + same picks = same cart line. */
+export const comboKey = (comboId, picks) => `${comboId}:${[...picks].sort().join('+')}`
+
+/**
+ * Turns a combo + the customer's picks into a cart "product", so the cart,
+ * checkout and WhatsApp message can show it like any other line.
+ */
+export function comboProduct(comboId, picks) {
+  const combo = comboById[comboId]
+  if (!combo || !validPicks(combo, picks)) return null
+  const tubs = [...combo.included, ...picks]
+  // group the same flavour together, in menu order: "Power Smile ×2, Golden Smile"
+  const counts = products
+    .map((p) => ({ product: p, n: tubs.filter((id) => id === p.id).length }))
+    .filter((c) => c.n > 0)
+  return {
+    id: comboKey(comboId, picks),
+    comboId,
+    picks: [...picks].sort(),
+    combo: true,
+    tubs: combo.size,
+    name: combo.name,
+    flavour: counts.map(({ product, n }) => `${product.name}${n > 1 ? ` ×${n}` : ''}`).join(', '),
+    contents: counts.map(({ product, n }) => `${n} × ${product.name} (${product.flavour})`),
+    price: combo.price,
+    worth: tubs.reduce((sum, id) => sum + productById[id].price, 0),
+    src: combo.photos[0],
+    alt: combo.alt,
+  }
+}
