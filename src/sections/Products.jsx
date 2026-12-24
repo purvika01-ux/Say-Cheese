@@ -338,12 +338,15 @@ export default function Products() {
         </motion.div>
 
         {showCombos && (
-          <div className={active === 'Combos' ? '' : 'mt-16 sm:mt-20'}>
+          <div className={active === 'Combos' ? '' : 'mt-8 sm:mt-10'}>
             {active === 'All' && (
               <Reveal className="text-center">
                 <p className="font-script text-2xl text-honey">smile boxes</p>
                 <h3 className="mt-1 font-serif text-3xl font-medium sm:text-4xl">Bigger box, bigger smile.</h3>
-                <p className="mt-2 text-cocoa/70">Pick your favourites, save more, and get free delivery.</p>
+                {/* phones: text shrinks with the screen so it stays on one line */}
+                <p className="mt-2 text-[clamp(11px,calc((100vw_-_40px)/25),16px)] whitespace-nowrap text-cocoa/70 sm:text-base">
+                  Pick your favourites, save more, and get free delivery.
+                </p>
               </Reveal>
             )}
             <div className={`${active === 'All' ? 'mt-8' : ''} mx-auto grid max-w-4xl gap-7 sm:grid-cols-2 lg:gap-8`}>

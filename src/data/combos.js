@@ -22,8 +22,8 @@ export const combos = [
     included: ['power-protein'],
     badge: 'Combo of 3',
     description: 'Our protein-packed Power Smile, plus any 2 tubs you love.',
-    photos: ['/images/smile-trio'],
-    alt: 'Three Say Cheese cheesecake tubs together: Oreo, blueberry and Biscoff',
+    photos: ['/images/smile-trio-v2'],
+    alt: 'Three Say Cheese cheesecake tubs together: Biscoff, blueberry and dark chocolate',
   },
   {
     id: 'high-five-box',
@@ -33,8 +33,8 @@ export const combos = [
     included: ['power-protein'],
     badge: 'Combo of 5',
     description: 'Our protein-packed Power Smile, plus any 4 tubs you love. Made for sharing.',
-    photos: ['/images/high-five-box'],
-    alt: 'Five Say Cheese cheesecake tubs together: Biscoff, Oreo, Nutella, blueberry and dark chocolate',
+    photos: ['/images/high-five-box-v2'],
+    alt: 'Five Say Cheese cheesecake tubs together: Biscoff, Oreo, dark chocolate, blueberry and Nutella',
   },
 ]
 
