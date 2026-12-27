@@ -9,11 +9,24 @@
 //   photos     local photos for the card: one photo, or several shown side by side
 //
 // The customer picks the rest (size − included) from any product in products.js,
-// the same flavour more than once included. Every combo order gets free delivery.
+// the same flavour more than once included. When every tub is included (size === included.length)
+// the card adds the box straight to the cart. Every combo order gets free delivery.
 // ─────────────────────────────────────────────────────────────
 import { productById, products } from './products'
 
 export const combos = [
+  {
+    // a fixed pair: both tubs are included, so there is nothing to pick (one tap adds it to the cart)
+    id: 'smile-duo',
+    name: 'Smile Duo',
+    size: 2,
+    price: 398,
+    included: ['oreo', 'biscoff-dream'],
+    badge: 'Combo of 2',
+    description: 'Two bestsellers, together in one delightful box. Free delivery included.',
+    photos: ['/images/smile-duo'],
+    alt: 'Say Cheese Lotus Biscoff cheesecake tub and Oreo cheesecake tub together, with Biscoff biscuits and Oreo cookies beside them',
+  },
   {
     id: 'smile-trio',
     name: 'Smile Trio',
@@ -21,7 +34,7 @@ export const combos = [
     price: 599,
     included: ['power-protein'],
     badge: 'Combo of 3',
-    description: 'Our protein-packed Power Smile, plus any 2 tubs you love.',
+    description: 'One protein-packed Power Smile, paired with any two favourites.',
     photos: ['/images/smile-trio-v2'],
     alt: 'Three Say Cheese cheesecake tubs together: Biscoff, blueberry and dark chocolate',
   },
@@ -32,9 +45,9 @@ export const combos = [
     price: 999,
     included: ['power-protein'],
     badge: 'Combo of 5',
-    description: 'Our protein-packed Power Smile, plus any 4 tubs you love. Made for sharing.',
-    photos: ['/images/high-five-box-v2'],
-    alt: 'Five Say Cheese cheesecake tubs together: Biscoff, Oreo, dark chocolate, blueberry and Nutella',
+    description: 'One protein-packed Power Smile, plus four favourites. Perfect for sharing!',
+    photos: ['/images/high-five-box-v8'],
+    alt: 'Five Say Cheese cheesecake tubs together: Biscoff, Oreo, blueberry, Nutella and dark chocolate',
   },
 ]
 

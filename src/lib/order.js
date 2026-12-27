@@ -1,4 +1,9 @@
 import { site, whatsappLink } from '../data/site'
+import { combos, picksNeeded } from '../data/combos'
+
+// Fixed pairs like the Smile Duo (every tub set, nothing to pick): ordering the same tubs one by one
+// gets the same free delivery as ordering the pair from the combo card.
+const fixedCombos = combos.filter((c) => picksNeeded(c) === 0)
 
 export const formatPrice = (amount) => `${site.currency}${Number(amount).toLocaleString('en-IN')}`
 
@@ -23,7 +28,8 @@ export function validateCustomer({ name = '', phone = '', address = '' }) {
 /**
  * Sums a list of { product, qty } lines, plus the flat delivery charge (once per order).
  * `count` is tubs, so a combo box counts as all the tubs in it.
- * Delivery is free once the subtotal reaches site.freeDeliveryFrom, or when the order has a combo box.
+ * Delivery is free once the subtotal reaches site.freeDeliveryFrom, when the order has a combo box,
+ * or when the single tubs in the cart include every tub of a fixed pair (e.g. Oreo + Biscoff = Smile Duo).
  */
 export function cartTotals(items) {
   const { count, subtotal } = items.reduce(
@@ -34,7 +40,9 @@ export function cartTotals(items) {
     { count: 0, subtotal: 0 },
   )
   const hasCombo = items.some(({ product }) => product.combo)
-  const freeDelivery = count > 0 && (hasCombo || subtotal >= site.freeDeliveryFrom)
+  const singles = new Set(items.filter(({ product }) => !product.combo).map(({ product }) => product.id))
+  const hasFixedPair = fixedCombos.some((c) => c.included.every((id) => singles.has(id)))
+  const freeDelivery = count > 0 && (hasCombo || hasFixedPair || subtotal >= site.freeDeliveryFrom)
   const delivery = count > 0 && !freeDelivery ? site.deliveryCharge : 0
   const toFreeDelivery = count > 0 && !freeDelivery ? site.freeDeliveryFrom - subtotal : 0
   return { count, subtotal, delivery, freeDelivery, toFreeDelivery, total: subtotal + delivery }

@@ -66,7 +66,7 @@ function Builder({ combo, onClose }) {
               <Img src={p.src} alt="" sizes="64px" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="font-serif text-lg leading-tight">{p.name}</p>
-                <p className="text-xs text-cream/70">{p.flavour} · always in the box</p>
+                <p className="text-xs text-cream/70">{p.flavour} · included in every box</p>
               </div>
               <Lock className="h-4 w-4 shrink-0 text-butter" aria-label="Included" />
             </div>
@@ -76,7 +76,7 @@ function Builder({ combo, onClose }) {
         {/* picks counter */}
         <div className="mt-6 flex items-center justify-between gap-3">
           <p className="font-semibold">
-            Pick any {needed} <span className="font-normal text-cocoa/60">(the same one twice is fine)</span>
+            Pick any {needed} <span className="font-normal text-cocoa/60">(repeats are allowed)</span>
           </p>
           <p className="shrink-0 text-sm font-semibold tabular-nums text-honey" aria-live="polite">
             {picked} of {needed}

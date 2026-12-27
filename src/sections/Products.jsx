@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
-import { Check, Lock, ShoppingBag, Truck } from 'lucide-react'
+import { Check, ShoppingBag, Truck } from 'lucide-react'
 import Img from '../components/Img'
 import Amount from '../components/Amount'
 import SectionHeading from '../components/SectionHeading'
@@ -169,7 +169,11 @@ function ProductCard({ product, number, placement = '' }) {
             </span>
           )}
         </div>
-        {product.flavour && <p className="mt-1 font-script text-lg text-honey">{product.flavour}</p>}
+        {product.flavour && (
+          // 22px flavour line on a 32px line with no top margin: the same height as a 4px gap + 28px line,
+          // so the description stays put and the bigger text sits closer to the name.
+          <p className="font-script text-[1.375rem] leading-8 text-honey">{product.flavour}</p>
+        )}
         <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cocoa/70">{product.description}</p>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
           <Price product={product} />
@@ -180,9 +184,47 @@ function ProductCard({ product, number, placement = '' }) {
   )
 }
 
-function ComboCard({ combo, onBuild }) {
+// "Add to Cart" for a fixed combo (every tub included, nothing to pick)
+function AddComboButton({ combo }) {
+  const { addCombo } = useCart()
+  const [justAdded, setJustAdded] = useState(false)
+  const timer = useRef()
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const add = () => {
+    addCombo(combo.id, [])
+    setJustAdded(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setJustAdded(false), 1400)
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={add}
+      whileTap={{ scale: 0.93 }}
+      aria-label={`Add ${combo.name} to cart`}
+      className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors duration-300 ${
+        justAdded ? 'bg-caramel text-cocoa-deep' : 'bg-cocoa text-cream hover:bg-cocoa-deep'
+      }`}
+    >
+      {justAdded ? (
+        <>
+          <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" /> Added
+        </>
+      ) : (
+        <>
+          <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Add to Cart
+        </>
+      )}
+    </motion.button>
+  )
+}
+
+function ComboCard({ combo, onBuild, placement = '' }) {
   const worth = comboWorthFrom(combo)
   const needed = picksNeeded(combo)
+  const fixed = needed === 0 // every tub is already chosen
   const included = combo.included.map((id) => productById[id].name).join(' + ')
   return (
     <motion.article
@@ -190,7 +232,7 @@ function ComboCard({ combo, onBuild }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, margin: '0px 0px -60px 0px' }}
       transition={{ duration: 0.7, ease }}
-      className="group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-2 ring-caramel/50 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]"
+      className={`group relative flex flex-col rounded-[2rem] bg-ivory p-3 shadow-[var(--shadow-soft)] ring-2 ring-caramel/50 transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] ${placement}`}
     >
       {/* image: one photo, or several side by side */}
       <div className="relative flex aspect-[20/17] gap-1 overflow-hidden rounded-[1.6rem] bg-vanilla">
@@ -215,16 +257,18 @@ function ComboCard({ combo, onBuild }) {
       {/* text */}
       <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
         <h3 className="font-serif text-[1.6rem] leading-tight font-medium">{combo.name}</h3>
-        <p className="mt-1 font-script text-lg text-honey">
-          {combo.size} tubs · {included} + any {needed}
+        {/* same as the menu cards: 22px on a 32px line, no top margin (so the description stays put);
+            18px below 360px wide, where "2 tubs · Cookie Smile + Golden Smile" would wrap at 22px */}
+        <p className="font-script text-lg leading-8 text-honey min-[360px]:text-[1.375rem]">
+          {combo.size} tubs · {included}
+          {fixed ? '' : ` + any ${needed}`}
         </p>
         <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-cocoa/70">{combo.description}</p>
-        <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-cocoa/60">
-          <Lock className="h-3.5 w-3.5" aria-hidden="true" /> {included} is always in the box
-        </p>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-cocoa/15 pt-4">
           <p className="leading-none">
-            <span className="sr-only">{`Box price ₹${combo.price}, worth ₹${worth} or more`}</span>
+            <span className="sr-only">
+              {fixed ? `Pair price ₹${combo.price}, was ₹${worth}` : `Box price ₹${combo.price}, worth ₹${worth} or more`}
+            </span>
             <span aria-hidden="true" className="flex items-baseline gap-2">
               <Amount value={combo.price} className="text-[1.75rem] font-bold tracking-tight text-cocoa" />
               {worth > combo.price && (
@@ -239,14 +283,18 @@ function ComboCard({ combo, onBuild }) {
               </span>
             )}
           </p>
-          <motion.button
-            type="button"
-            onClick={() => onBuild(combo)}
-            whileTap={{ scale: 0.93 }}
-            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cocoa px-5 text-sm font-semibold text-cream transition-colors duration-300 hover:bg-cocoa-deep"
-          >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Build your box
-          </motion.button>
+          {fixed ? (
+            <AddComboButton combo={combo} />
+          ) : (
+            <motion.button
+              type="button"
+              onClick={() => onBuild(combo)}
+              whileTap={{ scale: 0.93 }}
+              className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cocoa px-5 text-sm font-semibold text-cream transition-colors duration-300 hover:bg-cocoa-deep"
+            >
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" /> Build your box
+            </motion.button>
+          )}
         </div>
       </div>
     </motion.article>
@@ -349,9 +397,10 @@ export default function Products() {
                 </p>
               </Reveal>
             )}
-            <div className={`${active === 'All' ? 'mt-8' : ''} mx-auto grid max-w-4xl gap-7 sm:grid-cols-2 lg:gap-8`}>
-              {combos.map((c) => (
-                <ComboCard key={c.id} combo={c} onBuild={setBuilding} />
+            {/* same grid as the menu cards, so 3 boxes sit in one row on desktop and the odd one is centred on tablets */}
+            <div className={`${active === 'All' ? 'mt-8' : ''} grid gap-7 sm:auto-rows-fr sm:grid-cols-4 lg:grid-cols-6 lg:gap-8`}>
+              {combos.map((c, i) => (
+                <ComboCard key={c.id} combo={c} onBuild={setBuilding} placement={`sm:col-span-2 ${placementFor(i, combos.length)}`} />
               ))}
             </div>
           </div>
